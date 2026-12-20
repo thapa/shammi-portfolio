@@ -26,12 +26,12 @@ const [cover,...shots]=p.photos
           <div class="relative flex flex-wrap gap-2">{p.tags.map((label,i)=><Pill {label} icon={p.icons[i]} solid/>)}</div>
         </div>
         <div class="flex flex-col items-start gap-5 px-2.5 pt-[22px] pb-3 md:flex-row md:items-end md:gap-8 md:px-4 md:pt-[30px] md:pb-4">
-          <div class="flex flex-1 flex-col gap-3"><h1 class="display">{p.title}</h1><p class="lead">{p.description}</p></div>
+          <div class="flex flex-1 flex-col gap-3"><h1 class="display">{p.title}</h1><p class="lead">{p.tagline}</p></div>
           <Button href={p.link} label="Visit live site"/>
         </div>
       </article>
       <dl class="grid gap-2.5 md:grid-cols-3 md:gap-4">
-        {[['Year',p.year],['Client',p.title],['Role',p.role]].map(([label,value])=>
+        {[p.year?['Year',p.year]:['Platform',p.category],['Client',p.title],['Role',p.role]].map(([label,value])=>
           <div class="frost flex flex-col gap-1.5 rounded-[28px] px-6 py-[22px]"><dt class="caption text-muted">{label}</dt><dd class="small">{value}</dd></div>
         )}
       </dl>
@@ -40,25 +40,26 @@ const [cover,...shots]=p.photos
       <div class="flex flex-col gap-8 md:gap-11 lg:gap-14">
         <figure class="flex flex-col gap-[18px]">
           <div class="surface rounded-[36px] p-3.5"><img {...cover} class="h-[250px] w-full rounded-[22px] object-cover md:h-[460px] lg:h-[640px]"/></div>
-          <figcaption class="note ml-3 w-fit -rotate-2 md:ml-6">{p.caption}</figcaption>
+          {p.caption&&<figcaption class="note ml-3 w-fit -rotate-2 md:ml-6">{p.caption}</figcaption>}
         </figure>
         <section class="flex flex-col items-start gap-7 lg:flex-row lg:gap-16">
           <div class="flex shrink-0 flex-col gap-5 lg:w-[360px]"><Pill icon="story" label="The story"/><h2 class="heading">The story</h2></div>
           <div class="story flex min-w-0 flex-1 flex-col gap-5">
-            <h3 class="sub">The brief</h3><p class="lead">{p.brief}</p>
-            <h3 class="sub mt-[15px] md:mt-6">What we made</h3><p class="lead">{p.made}</p>
-            <ul class="lead">{p.points.map(point=><li class="relative pl-[1.194em] before:absolute before:left-0 before:content-['•']">{point}</li>)}</ul>
-            <h3 class="sub mt-[15px] md:mt-6">The result</h3><p class="lead">{p.result}</p>
+            {p.brief&&<><h3 class="sub">The brief</h3><p class="lead">{p.brief}</p></>}
+            {(p.made||p.points.length>0)&&<h3 class="sub mt-[15px] md:mt-6">What I built</h3>}
+            {p.made&&<p class="lead">{p.made}</p>}
+            {p.points.length>0&&<ul class="lead">{p.points.map(point=><li class="relative pl-[1.194em] before:absolute before:left-0 before:content-['•']">{point}</li>)}</ul>}
+            {p.result&&<><h3 class="sub mt-[15px] md:mt-6">The result</h3><p class="lead">{p.result}</p></>}
           </div>
         </section>
       </div>
-      <div class="grid gap-4 md:gap-6 lg:gap-8">
+      {shots.length>0&&<div class="grid gap-4 md:gap-6 lg:gap-8">
         {shots.map(shot=><div class="surface rounded-[28px] p-2.5 md:rounded-[36px] md:p-3.5">
           <img {...shot} loading="lazy" class="h-56 w-full rounded-[20px] object-cover md:h-[486px] md:rounded-[22px] lg:h-[740px]"/>
         </div>)}
-      </div>
+      </div>}
       <section class="flex flex-col gap-10">
-        <Heading label="Keep going" icon="work" title="More things we made"/>
+        <Heading label="Keep going" icon="work" title="More projects"/>
         <div class="flex flex-col items-start gap-4 md:flex-row md:gap-6">
           {projects.filter((_,i)=>Math.abs(i-index)===1).map(project=><Project mode="related" {project}/>)}
         </div>

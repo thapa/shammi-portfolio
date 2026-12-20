@@ -40,3 +40,13 @@ Checks completed:
 - Reviewed section screenshots at 1440, 960 and 390 px from `node doc/capture-home.mjs` (saved to `doc/output/home/`).
 
 Not done: the `/work` index and case-study pages show sparse content (no story, year or live link). The 404 copy is unchanged. Safari, Firefox and physical devices were not tested.
+
+## Case studies on 2026-12-20
+
+Unplugged is the first complete pilot: four framed images (desktop home, product page, mobile, logo), a lean story from the existing description, live link and role. The other eight pages are lean and show only the logo card. Their URLs are already in `projects.json`.
+
+To do another project: `node doc/capture-client.mjs <slug> <url> [full inner-page URL]`, review the raw captures, add a `brand` colour, run `node doc/frame-shots.mjs <slug>`, then set `photos`, `caption`, `role` and the story fields. In Git Bash, pass a full URL for the inner page, because a bare `/path` argument is rewritten into a Windows path.
+
+Checks completed: build of 12 pages; `doc/verify.mjs` passed on the production preview; full-page screenshots of `/work/unplugged` at 1440 and 390 px reviewed with no console or network errors.
+
+Open: Unplugged's result and metrics need Shammi's numbers. The `/work` filter (All / Shopify / WordPress) is not built yet.

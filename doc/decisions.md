@@ -25,3 +25,10 @@
 - Project thumbnails were downloaded from the live site's image storage into `public/images/projects/`. The Vixen & Fox PNG was converted to WebP.
 - Removed the template's testimonials, avatars, case-study photos, logo and wordmark. They remain in git history.
 - Regenerated `public/social.jpg` from the new hero at 1200 × 630.
+
+## 2026-12-20 (case studies)
+
+- Case studies keep Pimfolio's structure: hero card with Pim, Year or Platform / Client / Role tiles, framed cover with a handwritten caption, the story, a three-image gallery, more projects and contact. Sections without content are hidden. "What we made" reads "What I built" because Shammi works solo.
+- Hybrid depth: all nine projects get lean pages from existing copy. The three featured projects (Unplugged, Planet Protein, Authority Partners) get a full story and result once Shammi supplies notes and real numbers. "The result" appears only with real data.
+- Live client URLs come from the old site's project details and are stored in `projects.json`.
+- Case-study images are live captures of the client sites (`doc/capture-client.mjs`, raw files in the ignored `doc/output/captures/`), framed on the project's `brand` colour by `doc/frame-shots.mjs`. Common cookie, chat and accessibility widgets are removed before capture. Cards keep the logo thumbnail through the `thumb` field.

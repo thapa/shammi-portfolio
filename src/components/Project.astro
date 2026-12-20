@@ -8,7 +8,7 @@ const {project:p,mode='home'}=Astro.props
 <a class:list={['project block w-full min-w-0',mode]} href={'/work/'+p.slug} data-cue={mode==='home'?p.slug:undefined}>
   <article class="surface flex flex-col gap-3.5 rounded-[36px] p-3.5">
     <div class="cover overflow-hidden rounded-[22px]">
-      <img src={p.photos[0].src} alt={p.photos[0].alt} class="size-full object-cover"/>
+      <img src={p.thumb} alt={p.title+" logo"} class="size-full object-cover"/>
     </div>
     <div class="info flex flex-col gap-3.5">
       <div class="summary flex">

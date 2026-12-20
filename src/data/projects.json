@@ -25,21 +25,40 @@
       "rgb(243, 203, 221)"
     ],
     "says": "Unplugged tested the cart until it behaved. I like a tidy cart.",
-    "link": "",
+    "link": "https://unplugged.com/",
     "year": "",
-    "role": "Shopify Plus development",
-    "caption": "",
-    "brief": "Consumer electronics brand on Shopify Plus. Custom checkout flow, theme block development, A/B testing on product and cart pages, and technical SEO including structured data.",
-    "made": "",
-    "points": [],
+    "role": "Shopify Plus development, CRO",
+    "caption": "the loud orange one",
+    "brief": "Unplugged is a consumer electronics brand selling on Shopify Plus.",
+    "made": "A Shopify Plus build focused on the path to purchase, from product and cart pages through to checkout.",
+    "points": [
+      "A custom checkout flow on Shopify Plus",
+      "Custom theme block development",
+      "A/B tests on product and cart pages",
+      "Technical SEO with structured data"
+    ],
     "result": "",
     "photos": [
       {
-        "src": "/images/projects/unplugged.jpg",
+        "src": "/images/projects/unplugged/cover.jpg",
+        "alt": "Unplugged homepage in a browser on orange"
+      },
+      {
+        "src": "/images/projects/unplugged/inner.jpg",
+        "alt": "Unplugged product page in a browser"
+      },
+      {
+        "src": "/images/projects/unplugged/mobile.jpg",
+        "alt": "Unplugged homepage on a phone"
+      },
+      {
+        "src": "/images/projects/unplugged/logo.jpg",
         "alt": "Unplugged logo"
       }
     ],
-    "tagline": "Shopify Plus checkout, theme blocks and A/B tests for an electronics brand."
+    "tagline": "Shopify Plus checkout, theme blocks and A/B tests for an electronics brand.",
+    "brand": "#ED5834",
+    "thumb": "/images/projects/unplugged.jpg"
   },
   {
     "slug": "planet-protein",
@@ -67,7 +86,7 @@
       "rgb(248, 227, 166)"
     ],
     "says": "Planet Protein sells plants in a tub. Subscribers reorder on autopilot.",
-    "link": "",
+    "link": "https://planetprotein.com/",
     "year": "",
     "role": "Shopify development",
     "caption": "",
@@ -81,7 +100,8 @@
         "alt": "Planet Protein logo"
       }
     ],
-    "tagline": "A custom Shopify theme with subscriptions for a plant-based protein brand."
+    "tagline": "A custom Shopify theme with subscriptions for a plant-based protein brand.",
+    "thumb": "/images/projects/planet-protein.jpg"
   },
   {
     "slug": "authority-partners",
@@ -110,7 +130,7 @@
       "rgb(220, 203, 243)"
     ],
     "says": "Authority Partners wanted enterprise leads. The forms go straight to HubSpot.",
-    "link": "",
+    "link": "https://authoritypartners.com/",
     "year": "",
     "role": "WordPress development",
     "caption": "",
@@ -124,7 +144,8 @@
         "alt": "Authority Partners logo"
       }
     ],
-    "tagline": "A WordPress build with HubSpot lead capture for an IT consulting firm."
+    "tagline": "A WordPress build with HubSpot lead capture for an IT consulting firm.",
+    "thumb": "/images/projects/authority-partners.jpg"
   },
   {
     "slug": "vixen-and-fox",
@@ -152,7 +173,7 @@
       "rgb(243, 203, 221)"
     ],
     "says": "Vixen & Fox dresses Australia. I just browse the lookbook.",
-    "link": "",
+    "link": "https://vixenandfox.com.au/",
     "year": "",
     "role": "Shopify development",
     "caption": "",
@@ -166,7 +187,8 @@
         "alt": "Vixen & Fox logo"
       }
     ],
-    "tagline": "Australian fashion retailer. Custom Shopify theme with lookbook-style collections, AU/NZ shipping integration and catalogue filtering."
+    "tagline": "Australian fashion retailer. Custom Shopify theme with lookbook-style collections, AU/NZ shipping integration and catalogue filtering.",
+    "thumb": "/images/projects/vixen-and-fox.webp"
   },
   {
     "slug": "flopower",
@@ -196,7 +218,7 @@
       "rgb(220, 203, 243)"
     ],
     "says": "FloPoWer speaks several languages. I speak dashboard.",
-    "link": "",
+    "link": "https://flopower.com/",
     "year": "",
     "role": "WordPress development",
     "caption": "",
@@ -210,7 +232,8 @@
         "alt": "FloPoWer logo"
       }
     ],
-    "tagline": "Corporate website with WooCommerce integration and custom fields."
+    "tagline": "Corporate website with WooCommerce integration and custom fields.",
+    "thumb": "/images/projects/flopower.webp"
   },
   {
     "slug": "sj-win-injury-law",
@@ -239,7 +262,7 @@
       "rgb(220, 203, 243)"
     ],
     "says": "SJ Win handles injury law. I handle the scrolling.",
-    "link": "",
+    "link": "https://sjwinjurylaw.com/",
     "year": "",
     "role": "WordPress development",
     "caption": "",
@@ -253,7 +276,8 @@
         "alt": "SJ Win Injury Law logo"
       }
     ],
-    "tagline": "Law firm website with a custom WordPress theme and advanced UI components."
+    "tagline": "Law firm website with a custom WordPress theme and advanced UI components.",
+    "thumb": "/images/projects/sj-win-injury-law.jpg"
   },
   {
     "slug": "heritage-store",
@@ -281,7 +305,7 @@
       "rgb(248, 227, 166)"
     ],
     "says": "Heritage Store has a lot of jars. Now they load fast.",
-    "link": "",
+    "link": "https://heritagestore.com/",
     "year": "",
     "role": "Shopify development",
     "caption": "",
@@ -295,7 +319,8 @@
         "alt": "Heritage Store logo"
       }
     ],
-    "tagline": "Heritage skincare brand with a large catalogue. Custom sections for ingredients and usage guides, faster collection pages and product cross-sells."
+    "tagline": "Heritage skincare brand with a large catalogue. Custom sections for ingredients and usage guides, faster collection pages and product cross-sells.",
+    "thumb": "/images/projects/heritage-store.webp"
   },
   {
     "slug": "gibson-look",
@@ -323,7 +348,7 @@
       "rgb(243, 203, 221)"
     ],
     "says": "Gibson Look dresses sharp. The sections are sharp too.",
-    "link": "",
+    "link": "https://gibsonlook.com/",
     "year": "",
     "role": "Shopify Plus development",
     "caption": "",
@@ -337,7 +362,8 @@
         "alt": "Gibson Look logo"
       }
     ],
-    "tagline": "Menswear brand store built on Shopify Plus with custom sections."
+    "tagline": "Menswear brand store built on Shopify Plus with custom sections.",
+    "thumb": "/images/projects/gibson-look.webp"
   },
   {
     "slug": "quandary-cg",
@@ -366,7 +392,7 @@
       "rgb(220, 203, 243)"
     ],
     "says": "Quandary CG is an agency. Their templates stay on brand.",
-    "link": "",
+    "link": "https://quandarycg.com/",
     "year": "",
     "role": "WordPress development",
     "caption": "",
@@ -380,6 +406,7 @@
         "alt": "Quandary CG logo"
       }
     ],
-    "tagline": "Creative agency site built on WordPress with custom page templates."
+    "tagline": "Creative agency site built on WordPress with custom page templates.",
+    "thumb": "/images/projects/quandary-cg.webp"
   }
 ]
