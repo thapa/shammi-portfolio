@@ -1,0 +1,8 @@
+<span class="face relative block size-9 shrink-0 -rotate-[8deg] rounded-full" aria-hidden="true"></span>
+<style>
+.face{background:radial-gradient(circle at 32% 26%,#f4e3ee,#a3b3f4 62%);transition:scale .25s}
+.face:before,.face:after{content:'';position:absolute;top:37.5%;left:32.5%;width:13%;height:25%;border-radius:50%;background:#17151f;translate:var(--look-x,0) var(--look-y,0);animation:blink 4s infinite}
+.face:after{left:54.5%}
+a:hover .face{scale:1.07}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.05)}}
+</style>

@@ -1,0 +1,11 @@
+---
+import Pill from './Pill.astro'
+const {icon,label,title,description,stage=false,center=false,tag='h2'}=Astro.props
+const Tag=tag
+---
+<div class:list={['flex w-full flex-col gap-[18px]',center?'items-center text-center':stage?'items-center text-center lg:items-start lg:text-left':'items-start']}>
+  <Pill {label} {icon}/>
+  <Tag class="heading">{title}</Tag>
+  {stage&&<div class="spot"/>}
+  {description&&<p class="lead text-pretty">{description}</p>}
+</div>

@@ -1,0 +1,117 @@
+---
+import '../styles/site.css'
+import Sprite from './Sprite.astro'
+import Icon from './Icon.astro'
+import Face from './Face.astro'
+import Button from './Button.astro'
+import Pill from './Pill.astro'
+import {social,explore} from '../data/links'
+const {title,description,image='/social.jpg'}=Astro.props
+const home=Astro.url.pathname==='/'?'':'/'
+const nav=[['Work','work','-rotate-4 bg-mint'],['About','hand','rotate-3 bg-lemon'],['Kind words','words','-rotate-2 bg-blue']]
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:image" content={new URL(image,Astro.url)}/>
+  <link rel="icon" href="/favicon.png"/>
+  <link rel="icon" href="/favicon-dark.png" media="(prefers-color-scheme: dark)"/>
+  <link rel="apple-touch-icon" href="/apple.png"/>
+  <link rel="preload" href="/fonts/general-sans.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin/>
+</head>
+<body class="overflow-x-clip">
+  <Sprite/>
+  <header class="sticky top-0 z-30 flex h-[72px] justify-center px-3 pt-3 md:px-5 md:pt-4 pointer-events-none">
+    <nav class="pointer-events-auto flex h-fit w-full flex-col rounded-[28px] p-[5px] md:h-14 md:w-fit md:flex-row md:items-center md:gap-4 md:p-0">
+      <div class="flex items-center justify-between">
+        <a href="/" aria-label="Home" class="brand flex items-center gap-[9px]">
+          <Face/><span class="relative flex h-11 rotate-2 items-center rounded-2xl bg-white px-4 before:absolute before:-left-1.5 before:size-[13px] before:rotate-45 before:rounded-[3px] before:bg-white">Noa Hartwell</span>
+        </a>
+        <button type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" class="surface relative grid size-11 place-items-center rounded-full md:hidden"><i></i><i></i></button>
+      </div>
+      <div id="menu" class="hidden flex-col md:flex md:flex-row md:items-center md:gap-4">
+        <div class="flex flex-col items-start gap-2.5 px-2.5 py-[22px] md:flex-row md:items-center md:gap-1 md:p-0">
+          {nav.map(([label,icon,color])=><a class:list={['sticker flex items-center gap-[7px] rounded-[14px] py-[9px] pr-[15px] pl-[11px]',color]} href={home+'#'+label.toLowerCase().replace(' ','-')}><Icon name={icon}/>{label}</a>)}
+        </div>
+        <div class="flex flex-col md:rotate-2"><Button label="Say hello" href={home+'#contact'} icon="hand"/></div>
+      </div>
+    </nav>
+  </header>
+  <main><slot/></main>
+  <footer class="relative p-3 pb-[130px] md:p-4 md:pb-[130px] lg:p-5">
+    <div class="surface mx-auto flex max-w-[1160px] flex-col gap-10 rounded-[36px] px-6 py-7 md:gap-14 md:p-10">
+      <div class="flex flex-col gap-9 md:flex-row md:gap-12">
+        <div class="flex flex-1 flex-col items-start gap-[18px]">
+          <a class="small flex items-center gap-2.5" href="/"><Face/>Noa Hartwell</a>
+          <p class="copy max-w-[340px]">Soft worlds for kind brands. Based in Lisbon, working with teams everywhere.</p>
+          <Pill solid/>
+        </div>
+        <div class="grid grid-cols-2 gap-6 md:gap-12">
+          {[explore,social].map((links,i)=><div class="flex flex-col items-start gap-3.5 md:w-40">
+            <h3 class="small">{i?'Elsewhere':'Explore'}</h3>
+            {links.map(([label,href],j)=><a class="foot-link" href={href} target={i?'_blank':undefined}>
+              <Icon size={16} name={i?label.toLowerCase():['work','hand','words','mail'][j]}/>{label}
+            </a>)}
+          </div>)}
+        </div>
+      </div>
+      <div class="flex justify-end max-[538px]:justify-start max-[538px]:pt-[18px] max-[376px]:pt-11">
+        <div class="note -rotate-2">thanks for scrolling</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+<style>
+.brand :global(.face){width:48px;height:48px;rotate:-6deg;box-shadow:inset 0 0 0 2.5px white}
+.sticker{box-shadow:inset 0 0 0 3px white;transition:scale .28s, rotate .28s}
+.sticker :global(svg){--accent:#ffffffeb}
+.sticker:hover{scale:1.08;rotate:1deg}
+.sticker :global(svg){transition:transform .34s cubic-bezier(.2,.85,.25,1.45)}
+.sticker:hover :global(svg){transform:rotate(-15deg) scale(1.22)}
+button i{position:absolute;width:16px;height:2px;border-radius:2px;background:currentColor;transform:translateY(-4px);transition:transform .25s}
+button i+i{transform:translateY(4px)}
+button[aria-expanded=true] i{transform:rotate(45deg)}
+button[aria-expanded=true] i+i{transform:rotate(-45deg)}
+@media(max-width:809.98px){
+  nav.open{background:#ffffffb8;backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px #ffffffe6}
+  nav.open #menu{display:flex;animation:reveal .26s ease-out}
+}
+@keyframes reveal{from{opacity:0;transform:translateY(-10px)}}
+.foot-link{color:var(--color-muted);position:relative;transition:padding .25s,color .25s}
+.foot-link :global(svg){position:absolute;left:0;top:1px;transform:translateY(-8px) rotate(-30deg) scale(.3);opacity:0;transition:transform .25s,opacity .25s}
+.foot-link:hover{padding-left:22px;color:var(--color-ink)}
+.foot-link:hover :global(svg){opacity:1;transform:none}
+</style>
+<script>
+  const nav=document.querySelector('nav')!
+  const toggle=nav.querySelector('button')!
+  function menu(open:boolean){
+    toggle.setAttribute('aria-expanded',String(open))
+    nav.classList.toggle('open',open)
+  }
+  toggle.onclick=()=>menu(!nav.classList.contains('open'))
+  document.addEventListener('click',e=>{if(!toggle.contains(e.target as Node))menu(false)})
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);toggle.focus()}})
+  const faces=document.querySelectorAll<HTMLElement>('.face')
+  window.addEventListener('pointermove',e=>{
+    for(const face of faces){
+      const r=face.getBoundingClientRect()
+      if(r.top>innerHeight||r.bottom<0)continue
+      const x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height/2
+      const scale=r.width*.13/Math.max(130,Math.hypot(x,y))
+      face.style.setProperty('--look-x',x*scale+'px')
+      face.style.setProperty('--look-y',y*scale+'px')
+    }
+  },{passive:true})
+  document.documentElement.addEventListener('pointerleave',()=>{
+    for(const face of faces){face.style.removeProperty('--look-x');face.style.removeProperty('--look-y')}
+  })
+</script>

@@ -1,0 +1,46 @@
+---
+import Face from './Face.astro'
+import Icon from './Icon.astro'
+const roles=[
+  ['2021 to now','Independent designer','Noa Hartwell Studio','time','bg-blue'],
+  ['2018 to 2021','Senior product designer','Fable & Finch','product','bg-mint'],
+  ['2015 to 2018','Brand designer','Northroom','brand','bg-lemon'],
+  ['2013 to 2015','Junior designer','Studio Oat','junior','bg-rose']
+]
+---
+<div class="flex w-full flex-col gap-4 lg:w-[360px]">
+  <div class="grid grid-cols-2 items-start gap-4">
+    {[['time','12 yrs','of making soft things'],['check','40+','projects shipped']].map(([icon,value,label])=>
+      <div class="surface flex flex-col gap-[26px] rounded-[28px] p-[18px]">
+        <span class="grid size-10 place-items-center rounded-[14px] bg-ink/5"><Icon name={icon} size={24}/></span>
+        <div class="flex flex-col gap-1"><p class="sub">{value}</p><p class="caption text-muted">{label}</p></div>
+      </div>
+    )}
+  </div>
+  <div class="surface flex flex-col gap-5 rounded-[28px] p-5">
+    <div class="flex items-center justify-between gap-3"><h3 class="small">Experience</h3><span class="note -rotate-4 text-muted">the road so far</span></div>
+    <div class="relative">
+      <div class="absolute top-7 bottom-5 left-[17px] border-l-2 border-dashed border-ink/10"></div>
+      <div class="flex h-9 items-center gap-3 mb-4">
+        <Face/><span class="caption flex -rotate-3 items-center gap-1.5 rounded-full bg-ink py-1 pr-2.5 pl-2 text-white"><span class="pulse size-[7px] rounded-full bg-coral"/>You are here</span>
+      </div>
+      {roles.map(([period,role,company,icon,color],index)=>
+        <div class="job flex items-start gap-3" style={{'--delay':index*100+'ms'}}>
+          <div class:list={['stop grid size-9 shrink-0 -rotate-4 place-items-center rounded-xl',color]}><Icon name={icon}/></div>
+          <div class="details flex flex-col items-start gap-[5px] pt-0.5 pb-[22px]">
+            <span class:list={['caption rounded-lg px-[9px] py-[3px]',color,index%2?'rotate-2':'-rotate-3']}>{period}</span>
+            <p>{role}</p><p class="caption text-muted">{company}</p>
+          </div>
+        </div>
+      )}
+      <div class="note flex min-h-7 items-center gap-3 text-muted"><span class="grid w-9 shrink-0 place-items-center text-ink"><Icon name="start" size={22}/></span>started with a sketchbook</div>
+    </div>
+  </div>
+</div>
+<style>
+@media(prefers-reduced-motion:no-preference){
+.job.pending .stop{transform:rotate(-60deg) scale(.2);opacity:0}
+.job.pending .details{transform:translateX(22px);opacity:0}
+.stop,.details{transition:opacity .45s var(--delay),transform .65s cubic-bezier(.2,.85,.28,1.3) var(--delay)}
+}
+</style>

@@ -1,0 +1,23 @@
+---
+import Layout from '../../components/Layout.astro'
+import Back from '../../components/Back.astro'
+import Contact from '../../components/Contact.astro'
+import Project from '../../components/Project.astro'
+import Heading from '../../components/Heading.astro'
+import projects from '../../data/projects.json'
+const description='Each one opens into a case study with the story, big shots of the work and what came next.'
+---
+<Layout title="Projects · Noa Hartwell" description={'Selected brand and web projects by Noa Hartwell. '+description}>
+  <div class="px-(--edge) pt-12 pb-10 md:pt-14 md:pb-14 lg:pt-[72px] lg:pb-[76px]">
+    <section class="shell relative flex flex-col gap-10 pb-16 md:pb-20 lg:pb-24">
+      <div class="flex flex-col gap-7">
+        <div class="flex md:absolute"><Back home/></div>
+        <Heading center tag="h1" label="Selected work" icon="work" title="Projects" {description}/>
+      </div>
+      <div class="grid items-start gap-x-5 gap-y-8 md:gap-y-10 lg:grid-cols-3">
+        {projects.map(project=><Project mode="grid" {project}/>)}
+      </div>
+    </section>
+    <Contact/>
+  </div>
+</Layout>

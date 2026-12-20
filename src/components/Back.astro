@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro'
+const {home=false}=Astro.props
+---
+<a class="inline-flex w-fit items-center gap-3 text-muted hover:text-ink group" href={home?'/':'/work'}>
+  <span class="frost grid size-11 place-items-center rounded-full text-ink transition-transform group-hover:-translate-x-1"><Icon name="back" size={24}/></span>
+  {home?'Home':'All projects'}
+</a>

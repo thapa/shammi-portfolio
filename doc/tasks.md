@@ -1,0 +1,16 @@
+# Tasks
+
+Codex owns the Pimfolio client folder and all dependency changes.
+
+- Complete — Captured all six reference routes, original assets, breakpoints and interaction states under `doc/reference/`.
+- Complete — Built the Astro pages, shared Tailwind components and live scene under `src/`, with assets under `public/`.
+- Complete — Validated the production build and Chromium preview. Added repeatable browser checks in `doc/verify.mjs` and recorded results and limitations in [handoff](handoff.md).
+- Complete — Codex removed the two floating buttons and two footer promotions from the shared layout and link data. Verified the build, remaining links, footer positions and interactions. No blockers.
+
+- Complete — Codex replaced Pim with Curl in the shared scene, identity assets and homepage copy. Updated browser tests and verified the production build.
+
+- Complete — Codex modeled and animated Curl in 3D, added Three.js and geometry checks, verified the build and Chrome preview, and updated documentation.
+
+- Complete — Codex restored Pim in the scene, copy and branding. Archived the Curl experiment, removed Three.js and updated and ran the browser checks.
+
+No local implementation blockers. Publishing remains outside the requested work.

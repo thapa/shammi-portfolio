@@ -1,0 +1,149 @@
+[
+  {
+    "slug": "mentora",
+    "title": "Mentora",
+    "description": "A calm practice site for psychiatry and mindfulness.",
+    "category": "Web design",
+    "tags": [
+      "Calm by default",
+      "Built for thumbs"
+    ],
+    "icons": [
+      "leaf",
+      "device"
+    ],
+    "colors": [
+      "rgb(221, 237, 196)",
+      "rgb(238, 246, 220)"
+    ],
+    "says": "Mentora is a psychiatry practice. I felt calmer just looking at it.",
+    "link": "https://mentora.framer.media/",
+    "year": "2026",
+    "role": "Web design, Framer build",
+    "caption": "the calm green one",
+    "brief": "Mentora is a psychiatry and mindfulness practice. Most clinic sites feel cold and crowded, and people arrive at them on a hard day. This one had to feel like a deep breath.",
+    "made": "A soft green site built around one portrait and one clear action. Services, programmes and the journal each get a quiet page, and everything works one handed on a phone.",
+    "points": [
+      "A homepage that leads with a face, not a form",
+      "Programme and journal pages that run from the CMS",
+      "Buttons, badges and cards built as components"
+    ],
+    "result": "Booking is one tap away from every page, and the whole site can be restyled from a single place.",
+    "photos": [
+      {
+        "src": "/images/mentora-0.jpg",
+        "alt": "Mentora homepage on a soft green background"
+      },
+      {
+        "src": "/images/mentora-1.jpg",
+        "alt": "Mentora on a phone"
+      },
+      {
+        "src": "/images/mentora-2.jpg",
+        "alt": "Mentora wordmark and domain"
+      },
+      {
+        "src": "/images/mentora-3.jpg",
+        "alt": "Mentora components"
+      }
+    ]
+  },
+  {
+    "slug": "lawmind",
+    "title": "Lawmind",
+    "description": "An AI native law firm that still feels human.",
+    "category": "Web design",
+    "tags": [
+      "Light and dark",
+      "Dot matrix art"
+    ],
+    "icons": [
+      "moon",
+      "matrix"
+    ],
+    "colors": [
+      "rgb(197, 212, 250)",
+      "rgb(221, 229, 251)"
+    ],
+    "says": "Lawmind reads contracts in minutes. I read them never.",
+    "link": "https://lawmind.framer.website/",
+    "year": "2026",
+    "role": "Web design, motion",
+    "caption": "the serious blue one",
+    "brief": "Lawmind pairs lawyers with an AI that reads every page of a case. The firm needed a site that explains the idea in one screen and still feels like a place you would trust with a contract.",
+    "made": "A deep blue homepage with a dot matrix scale that weighs the case as you scroll, a prompt box that starts the conversation, and a light and dark theme that switches in place.",
+    "points": [
+      "A hero you can type a legal question into",
+      "Illustrations drawn in dots, right in the browser",
+      "Light and dark themes across every page"
+    ],
+    "result": "The site says what the firm does before the first scroll, and every page ends in the same place, a booked consultation.",
+    "photos": [
+      {
+        "src": "/images/lawmind-0.jpg",
+        "alt": "Lawmind homepage on a monitor against deep blue"
+      },
+      {
+        "src": "/images/lawmind-1.jpg",
+        "alt": "Lawmind homepage"
+      },
+      {
+        "src": "/images/lawmind-2.jpg",
+        "alt": "Lawmind on a phone"
+      },
+      {
+        "src": "/images/lawmind-3.jpg",
+        "alt": "Lawmind wordmark and domain"
+      }
+    ]
+  },
+  {
+    "slug": "oncy-studio",
+    "title": "Oncy Studio",
+    "description": "A bold home for a studio that makes brands loud.",
+    "category": "Brand and web",
+    "tags": [
+      "Big type",
+      "Acid yellow"
+    ],
+    "icons": [
+      "type",
+      "drop"
+    ],
+    "colors": [
+      "rgb(248, 227, 166)",
+      "rgb(251, 211, 182)"
+    ],
+    "says": "Oncy makes brands loud. I had to squint, happily.",
+    "link": "https://oncy.framer.media/",
+    "year": "2025",
+    "role": "Brand, website",
+    "caption": "the loud yellow one",
+    "brief": "Oncy is a creative studio that builds bold identities. Their old site was quieter than their work, so the brief was simple. Make the site as loud as the brands they ship.",
+    "made": "A wordmark that fills the screen, a soft gradient drifting behind it and one acid yellow that marks every action. Projects, services and contact all sit one tap from the pill navigation.",
+    "points": [
+      "A full width wordmark hero with a live clock",
+      "Project pages with roles, timelines and results",
+      "A phone layout where the menu folds into a yellow pill"
+    ],
+    "result": "The studio now sends the site instead of a deck, and new enquiries arrive through the consultation card on the first screen.",
+    "photos": [
+      {
+        "src": "/images/oncy-studio-0.jpg",
+        "alt": "Oncy Studio homepage on a tablet held in two hands"
+      },
+      {
+        "src": "/images/oncy-studio-1.jpg",
+        "alt": "Oncy Studio homepage in a browser"
+      },
+      {
+        "src": "/images/oncy-studio-2.jpg",
+        "alt": "Oncy Studio on three phones"
+      },
+      {
+        "src": "/images/oncy-studio-3.jpg",
+        "alt": "Oncy Studio mark, wordmark and voice"
+      }
+    ]
+  }
+]

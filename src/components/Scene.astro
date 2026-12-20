@@ -1,0 +1,22 @@
+---
+const {cue=''}=Astro.props
+---
+<div data-scene={cue} class:list={['pointer-events-none inset-0 overflow-hidden',cue?'absolute':'fixed']}>
+  <canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+  <div class="bubble note absolute top-0 left-0 opacity-0">
+    <span class="invisible block" aria-hidden="true"></span>
+    <span class="absolute inset-x-[18px] top-3" aria-hidden="true"></span>
+    <span class="sr-only" aria-live="polite"></span>
+    <i class="size-[11px]"></i><i class="size-[7px]"></i>
+  </div>
+</div>
+<style>
+[data-scene]{background:linear-gradient(135deg,#fbe0ea,#fce6d7)}
+.bubble{max-width:min(300px,100% - 24px);padding:12px 18px 13px;font-size:26px;line-height:1.05;white-space:pre-wrap;border-radius:22px;backdrop-filter:blur(10px);will-change:transform,opacity}
+.bubble,i{background:#ffffffb8;border:1px solid #ffffffe6}
+i{position:absolute;top:0;left:0;border-radius:50%}
+</style>
+<script>
+ import {mountScene} from '../scene/scene.js'
+ document.querySelectorAll('[data-scene]').forEach(mountScene)
+</script>

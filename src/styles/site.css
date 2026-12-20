@@ -1,0 +1,220 @@
+@import 'tailwindcss' source('../');
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-md: 810px;
+  --breakpoint-lg: 1200px;
+  --color-ink: #17151f;
+  --color-muted: #66626f;
+  --color-paper: #f7efea;
+  --color-coral: #ff6427;
+  --color-mint: #c5e8cb;
+  --color-lemon: #f8e3a6;
+  --color-blue: #c5d4fa;
+  --color-rose: #f3cbdd;
+  --font-sans: 'General Sans', sans-serif;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url(/fonts/general-sans.woff2);
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url(/fonts/caveat.woff2);
+  font-weight: 600;
+  font-display: swap;
+}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  body {
+    font: 500 15px/1.2 var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  footer p.copy {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #6357ac;
+    outline-offset: 4px;
+  }
+  :root {
+    --title: 42px;
+    --heading: 34px;
+    --sub: 26px;
+    --small: 20px;
+    --lead: 18px;
+    --note: 24px;
+    --edge: 20px;
+    --section-gap: 28px;
+  }
+  @media (min-width: 810px) {
+    :root {
+      --title: 60px;
+      --heading: 44px;
+      --sub: 28px;
+      --small: 21px;
+      --lead: 19px;
+      --note: 25px;
+      --edge: 32px;
+      --section-gap: 40px;
+    }
+  }
+  @media (min-width: 1200px) {
+    :root {
+      --title: 66px;
+      --heading: 52px;
+      --sub: 30px;
+      --small: 22px;
+      --lead: 20px;
+      --note: 26px;
+      --edge: 40px;
+      --section-gap: 48px;
+    }
+  }
+}
+@layer components {
+  .display {
+    font-size: var(--title);
+    letter-spacing: -3.5px;
+    line-height: 1.02;
+  }
+  .heading {
+    font-size: var(--heading);
+    letter-spacing: -0.04em;
+    line-height: 1.06;
+  }
+  .sub {
+    font-size: var(--sub);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+  .small {
+    font-size: var(--small);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .lead {
+    color: var(--color-muted);
+    font-size: var(--lead);
+    letter-spacing: -0.015em;
+    line-height: 1.45;
+  }
+  .copy {
+    color: var(--color-muted);
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+  }
+  .caption {
+    font-size: 14px;
+    letter-spacing: -0.005em;
+    line-height: 1.35;
+  }
+  .note {
+    font:
+      600 var(--note)/1 Caveat,
+      sans-serif;
+    letter-spacing: normal;
+  }
+  .frost {
+    background: #ffffffb8;
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px #ffffffe6;
+  }
+  .surface {
+    background: white;
+    box-shadow: inset 0 0 0 1px #17151f14;
+  }
+  .shell {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .spot {
+    width: 100%;
+    height: 54vh;
+  }
+  .stage {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 92px var(--edge) 72px;
+  }
+  .column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+    align-items: flex-start;
+  }
+  .icon {
+    width: var(--size, 20px);
+    height: var(--size, 20px);
+    flex-shrink: 0;
+    --ink: currentColor;
+    --accent: rgba(150, 152, 178, 0.62);
+  }
+  @media (min-width: 810px) {
+    .display {
+      line-height: 0.98;
+    }
+    .heading {
+      line-height: 1.02;
+    }
+    .stage {
+      padding-block: 128px 96px;
+    }
+  }
+  @media (min-width: 1200px) {
+    .stage {
+      padding-block: 140px;
+      justify-content: center;
+    }
+    .spot {
+      display: none;
+    }
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    scale: 0.8;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

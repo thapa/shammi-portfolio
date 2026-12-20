@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro'
+const {href,icon='next',light=false,label}=Astro.props
+const Tag=href?'a':'span'
+---
+<Tag href={href} target={href && /^(https:|mailto:)/.test(href)?'_blank':undefined}
+ class:list={['action inline-flex h-12 shrink-0 items-center justify-center rounded-full p-2 whitespace-nowrap',light?'surface text-ink':'bg-ink text-white']}>
+  <span class="px-3">{label}</span>
+  <span class:list={['grid size-8 place-items-center rounded-full',light?'bg-ink text-white':'bg-white text-ink',icon==='hand'&&'wave']}>
+    <Icon name={icon}/>
+  </span>
+</Tag>
+<style>
+.action{transition:transform .32s cubic-bezier(.2,.9,.25,1.5)}
+.action>span:last-child{transition:background-color .25s,color .25s,scale .3s cubic-bezier(.2,.85,.25,1.45)}
+.action:is(:hover,:focus-visible)>span:last-child{background:var(--color-coral);color:white;scale:1.1}
+.action:is(:hover,:focus-visible)>span:last-child :global(svg),.bg-ink :global(svg){--accent:#ffffff73}
+.action:active{transform:scale(.97)}
+.wave :global(svg){animation:wave 2.2s ease-in-out infinite;transform-origin:50% 70%}
+.wave.bg-ink :global(svg){--accent:#ffffff73;animation-delay:-.8s}
+@keyframes wave{0%,38%,100%{transform:rotate(-10deg)}12%,25%{transform:rotate(16deg)}19%{transform:rotate(-8deg)}}
+</style>

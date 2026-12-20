@@ -1,0 +1,102 @@
+---
+import Layout from '../components/Layout.astro'
+import Scene from '../components/Scene.astro'
+import Project from '../components/Project.astro'
+import Experience from '../components/Experience.astro'
+import Icon from '../components/Icon.astro'
+import Pill from '../components/Pill.astro'
+import Button from '../components/Button.astro'
+import Heading from '../components/Heading.astro'
+import projects from '../data/projects.json'
+import reviews from '../data/reviews.json'
+import {social} from '../data/links'
+---
+<Layout title="Noa Hartwell · Soft worlds for kind brands" description="Independent designer and 3D illustrator. Calm products, friendly identities and the little characters that live inside them.">
+  <Scene/>
+  <section class="stage" id="intro" data-cue="intro">
+    <div class="shell">
+      <div class="flex flex-col items-center gap-5 text-center md:gap-7 lg:w-1/2 lg:items-start lg:text-left">
+        <Pill/>
+        <h1 class="display order-first w-full lg:order-none">Soft worlds for kind brands.</h1>
+        <div class="spot -order-1"/>
+        <p class="lead max-w-[500px] text-pretty">I’m Noa Hartwell, an independent designer and 3D illustrator. I make calm products, friendly identities and the little characters that live inside them.</p>
+        <div class="bar justify-center"><Button label="See the work" href="#work" icon="down"/><Button label="Say hello" light icon="hand" href="#contact"/></div>
+        <div class="hidden w-full justify-end pr-3 lg:flex">
+          <div class="note flex -rotate-3 flex-col items-end gap-0.5">that’s Pim, my studio guide<svg width="44" height="32" aria-hidden="true"><use href="#icon-arrow"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stage" id="work" data-cue="work">
+    <div class="shell">
+      <div class="column lg:ml-auto lg:w-1/2">
+        <Heading stage label="Selected work" icon="work" title="Things we made lately" description="Three recent projects. Keep scrolling and Pim will walk you through each one."/>
+        <div class="flex w-full flex-col gap-4 md:gap-7">{projects.map(project=><Project {project}/>)}</div>
+        <Button label="See all projects" href="/work" light/>
+      </div>
+    </div>
+  </section>
+  <section class="stage" id="about" data-cue="about">
+    <div class="shell flex flex-col items-center justify-between gap-(--section-gap) lg:flex-row">
+      <div class="flex w-full flex-col items-start gap-6 lg:w-[360px]">
+        <Heading stage label="About" icon="hand" title="The human behind Pim" description="I’m Noa. For twelve years I’ve helped small teams turn careful ideas into products people feel at home in. I work alone, slowly and on purpose, from a sunny room in Lisbon."/>
+        <div class="note hidden -rotate-2 lg:block">and yes, I talk to Pim</div>
+      </div>
+      <Experience/>
+    </div>
+  </section>
+  <section class="stage" id="kind-words" data-cue="words">
+    <div class="shell">
+      <div class="column lg:w-[520px]">
+        <Heading stage label="Kind words" icon="words" title="People say nice things" description="A few notes from the teams I’ve worked with. I didn’t even have to ask."/>
+        <div class="flex w-full flex-col gap-5">
+          {reviews.map((r,i)=>
+            <figure class="review surface flex w-full flex-col gap-3 rounded-[32px] p-3 lg:w-[440px] lg:odd:ml-[72px]">
+              <blockquote class:list={['flex flex-col items-start gap-[18px] rounded-[20px] p-[22px]',['bg-blue','bg-lemon','bg-[#dccbf3]','bg-rose'][i]]}>
+                <span class="grid size-9 place-items-center rounded-full bg-white"><Icon name="quote" size={22}/></span>
+                <p class="text-(length:--small) leading-[1.3] tracking-[-.025em]">{r.quote}</p>
+              </blockquote>
+              <figcaption class="flex items-center gap-3 px-2 pt-0.5 pb-1.5">
+                <img class="size-11 rounded-full" src={r.avatar} alt={'Portrait of '+r.name} loading="lazy"/>
+                <div class="flex flex-col gap-0.5">{r.name}<span class="caption text-muted">{r.role}</span></div>
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="stage justify-start! pb-[88px] md:pb-[120px] lg:pt-[120px] lg:pb-[140px]" id="contact" data-cue="contact">
+    <div class="mx-auto flex w-full max-w-[720px] flex-col items-center gap-7">
+      <Heading stage center label="Contact" icon="mail" title="Got something soft in mind?"/>
+      <div class="flex flex-col items-center gap-2.5">
+        <Button label="hello@example.com" href="mailto:hello@example.com" icon="mail"/>
+        <div class="flex gap-2.5">
+          {social.map(([label,href])=><a href={href} aria-label={label} target="_blank" class="frost grid size-11 place-items-center rounded-full transition-transform hover:scale-110"><Icon name={label.toLowerCase()} size={22}/></a>)}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+ .review{transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .48s}
+ .review.pending{transform:translateY(140px) scale(.94);opacity:0}
+ @media(min-width:1200px){
+  .review.pending{transform:translate(-36px,140px) rotate(-5deg) scale(.94)}
+  .review.pending:nth-child(even){transform:translate(36px,140px) rotate(5deg) scale(.94)}
+ }
+}
+</style>
+<script>
+ const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+     entry.target.classList.remove('pending')
+     observer.unobserve(entry.target)
+   }
+ })
+ for(const el of document.querySelectorAll('.review,.job')){
+   if(el.getBoundingClientRect().top>innerHeight)el.classList.add('pending')
+   observer.observe(el)
+ }
+</script>

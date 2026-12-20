@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro'
+import Button from './Button.astro'
+import type projects from '../data/projects.json'
+interface Props {project: typeof projects[number]; mode?:'home'|'grid'|'related'}
+const {project:p,mode='home'}=Astro.props
+---
+<a class:list={['project block w-full min-w-0',mode]} href={'/work/'+p.slug} data-cue={mode==='home'?p.slug:undefined}>
+  <article class="surface flex flex-col gap-3.5 rounded-[36px] p-3.5">
+    <div class="cover overflow-hidden rounded-[22px]">
+      <img src={'/images/'+p.slug+'.jpg'} alt={p.photos[0].alt} class="size-full object-cover"/>
+    </div>
+    <div class="info flex flex-col gap-3.5">
+      <div class="summary flex">
+        <div class="flex w-full min-w-0 flex-col gap-1">
+          <span class="caption text-muted">{p.category}</span>
+          <h3 class="sub">{p.title}</h3>
+          <p class="copy">{p.description}</p>
+        </div>
+        <Button label="View project"/>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        {p.tags.map((tag,i)=><span class:list={['caption flex items-center gap-1.5 rounded-[10px] py-1.5 pr-3 pl-2',i?'rotate-2':'-rotate-2']} style={{background:p.colors[i]}}><Icon name={p.icons[i]} size={18}/>{tag}</span>)}
+      </div>
+    </div>
+  </article>
+  <div class="layer mx-[26px] h-3 rounded-b-[22px]"></div>
+  <div class="layer mx-[54px] h-2.5 rounded-b-[18px] opacity-70"></div>
+</a>
+<style>
+.layer{background:#ffffffb8;box-shadow:inset 0 -1px 0 1px #17151f0d}
+.cover{height:250px}
+.info{padding:2px 6px 6px}
+.summary{align-items:flex-start;flex-direction:column;gap:14px}
+.related{max-width:560px}
+@media(min-width:810px){.home{position:sticky;top:112px}}
+@media(min-width:810px) and (max-width:1199.98px){
+  .grid .cover,.home .cover{height:360px}
+  .grid .info,.home .info{padding:2px 6px 8px 10px}
+  .grid .summary,.home .summary{flex-direction:row;align-items:center;gap:16px}
+}
+@media(min-width:1200px){
+  .related .cover,.home .cover{height:360px}
+  .related .info,.home .info{padding:2px 6px 8px 10px}
+  .related .summary,.home .summary{flex-direction:row;align-items:center;gap:16px}
+}
+
+</style>
