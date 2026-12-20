@@ -29,3 +29,14 @@ The large animated figure requires WebGL. The live scene varies with time, point
 ## Version control on 2026-12-20
 
 The folder is a git working copy of [thapa/shammi-portfolio](https://github.com/thapa/shammi-portfolio), branch `redesign`. The first commit on that branch is the Pimfolio build above, before any of Shammi's content was added. Ignored paths (`node_modules/`, `dist/`, `.astro/`, `doc/reference/`, `doc/output/`) are not committed. Next step: plan and fill Shammi's content from shammi.vercel.app.
+
+## Home page content on 2026-12-20
+
+Implemented [home-spec](home-spec.md): sections Intro, Work, Services, Process, About, Results and Contact, with new navigation, footer, meta, social card and Pim lines. New files are `src/components/Services.astro`, `src/components/Process.astro` and `src/data/services.ts`. Project data in `src/data/projects.json` now holds Shammi's nine projects, with `featured`, `tagline` and `stack` fields.
+
+Checks completed:
+- `npm.cmd run build` generated 12 pages (home, work index, nine case studies, 404).
+- `node doc/verify.mjs http://127.0.0.1:4327` passed against the production preview. It now checks section order, five services, five steps, three results, the new email and the Unplugged case-study link, as well as WebGL, sticky cards, the mobile menu, widths from 320 to 1920 px and the 404.
+- Reviewed section screenshots at 1440, 960 and 390 px from `node doc/capture-home.mjs` (saved to `doc/output/home/`).
+
+Not done: the `/work` index and case-study pages show sparse content (no story, year or live link). The 404 copy is unchanged. Safari, Firefox and physical devices were not tested.

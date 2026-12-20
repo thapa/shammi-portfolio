@@ -1,16 +1,16 @@
 ---
 import Face from './Face.astro'
 import Icon from './Icon.astro'
+import {skills} from '../data/services'
 const roles=[
-  ['2021 to now','Independent designer','Noa Hartwell Studio','time','bg-blue'],
-  ['2018 to 2021','Senior product designer','Fable & Finch','product','bg-mint'],
-  ['2015 to 2018','Brand designer','Northroom','brand','bg-lemon'],
-  ['2013 to 2015','Junior designer','Studio Oat','junior','bg-rose']
+  ['2018 to now','Freelance Web Developer','Self-employed · 200+ builds across Shopify, WordPress and Webflow','time','bg-blue'],
+  ['2015 to 2018','Project Manager','Superior Web Experts · 70+ sites shipped on time','product','bg-mint'],
+  ['2012 to 2015','Web Developer / PM','MKTechSoft · WordPress and custom builds for 50+ clients','junior','bg-lemon']
 ]
 ---
 <div class="flex w-full flex-col gap-4 lg:w-[360px]">
   <div class="grid grid-cols-2 items-start gap-4">
-    {[['time','12 yrs','of making soft things'],['check','40+','projects shipped']].map(([icon,value,label])=>
+    {[['time','10+ yrs','of building for the web'],['check','200+','projects delivered']].map(([icon,value,label])=>
       <div class="surface flex flex-col gap-[26px] rounded-[28px] p-[18px]">
         <span class="grid size-10 place-items-center rounded-[14px] bg-ink/5"><Icon name={icon} size={24}/></span>
         <div class="flex flex-col gap-1"><p class="sub">{value}</p><p class="caption text-muted">{label}</p></div>
@@ -33,8 +33,12 @@ const roles=[
           </div>
         </div>
       )}
-      <div class="note flex min-h-7 items-center gap-3 text-muted"><span class="grid w-9 shrink-0 place-items-center text-ink"><Icon name="start" size={22}/></span>started with a sketchbook</div>
+      <div class="note flex min-h-7 items-center gap-3 text-muted"><span class="grid w-9 shrink-0 place-items-center text-ink"><Icon name="start" size={22}/></span>started with WordPress in 2012</div>
     </div>
+  </div>
+  <div class="surface flex flex-col gap-4 rounded-[28px] p-5">
+    <h3 class="small">Skills &amp; tech</h3>
+    <div class="flex flex-wrap gap-2">{skills.map((skill,i)=><span class:list={['caption rounded-[10px] px-2.5 py-1',['bg-blue','bg-mint','bg-lemon','bg-rose'][i%4]]}>{skill}</span>)}</div>
   </div>
 </div>
 <style>

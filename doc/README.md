@@ -6,6 +6,7 @@ A static Astro and Tailwind implementation of [Pimfolio](https://pimfolio.framer
 - [Decisions](decisions.md)
 - [Tasks](tasks.md)
 - [Handoff](handoff.md)
+- [Home page spec](home-spec.md)
 
 Run from `clients/pimfolio` using npm and the included lockfile.
 

@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro'
+import {steps} from '../data/services'
+---
+<div class="surface flex w-full flex-col gap-5 rounded-[28px] p-5 md:p-6">
+  <div class="flex items-center justify-between gap-3"><h3 class="small">Five steps</h3><span class="note -rotate-4 text-muted">no surprises</span></div>
+  <ol class="relative">
+    <div class="absolute top-5 bottom-8 left-[17px] border-l-2 border-dashed border-ink/10"></div>
+    {steps.map(([title,icon,color,text],index)=>
+      <li class="job flex items-start gap-3" style={{'--delay':index*100+'ms'}}>
+        <div class:list={['stop relative grid size-9 shrink-0 place-items-center rounded-xl',color,index%2?'rotate-3':'-rotate-4']}><Icon name={icon}/></div>
+        <div class="details flex flex-col items-start gap-[5px] pt-0.5 pb-[22px]">
+          <span class:list={['caption rounded-lg px-[9px] py-[3px]',color,index%2?'rotate-2':'-rotate-3']}>Step {String(index+1).padStart(2,'0')}</span>
+          <p>{title}</p><p class="caption text-muted">{text}</p>
+        </div>
+      </li>
+    )}
+  </ol>
+</div>
+<style>
+@media(prefers-reduced-motion:no-preference){
+.job.pending .stop{transform:rotate(-60deg) scale(.2);opacity:0}
+.job.pending .details{transform:translateX(22px);opacity:0}
+.stop,.details{transition:opacity .45s var(--delay),transform .65s cubic-bezier(.2,.85,.28,1.3) var(--delay)}
+}
+</style>

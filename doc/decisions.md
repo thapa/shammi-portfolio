@@ -17,3 +17,11 @@
 ## 2026-12-20 (version control)
 
 - Track this client folder in [thapa/shammi-portfolio](https://github.com/thapa/shammi-portfolio) on the `redesign` branch. The branch starts from `master` (the live Vite and Supabase site) and replaces its files with this Astro project, so a later pull request shows the full switch. `master` is unchanged.
+
+## 2026-12-20 (home page content)
+
+- Filled the home page with Shammi Thapa's content per [home-spec](home-spec.md). Kept the Pimfolio look, Pim and motion. Added Services and Process sections. Replaced Kind words with Results, because the source site has no testimonials. Dropped Partners, the theme toggle and the AI chat.
+- The site stays static. Contact uses email, phone and social links, with no form.
+- Project thumbnails were downloaded from the live site's image storage into `public/images/projects/`. The Vixen & Fox PNG was converted to WebP.
+- Removed the template's testimonials, avatars, case-study photos, logo and wordmark. They remain in git history.
+- Regenerated `public/social.jpg` from the new hero at 1200 × 630.

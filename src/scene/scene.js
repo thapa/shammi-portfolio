@@ -31,21 +31,26 @@ const peach = ['#f3cbdd', '#fbd3b6'],
   lilac = ['#c5d4fa', '#dccbf3']
 const cues = {
   intro: cue(
-    'Hi, I’m Pim. Scroll and I’ll show you around.',
+    'Hi, I’m Pim. Scroll and I’ll show you what converts.',
     1,
     'drift',
     peach,
   ),
-  work: cue('These are a few things we made lately.', -1, 'flow', [
+  work: cue('These stores were built to sell. Have a look.', -1, 'flow', [
     '#c5e8cb',
     '#f8e3a6',
   ]),
-  about: cue('A little about the human behind me.', 0, 'orbit', [
+  services: cue('Pick a problem. Shammi has a fix.', 1, 'listen', [
+    '#c5e8cb',
+    '#c5d4fa',
+  ]),
+  process: cue('Five steps. No surprises.', -1, 'flow', ['#f8e3a6', '#f3cbdd']),
+  about: cue('Meet the human who reads the data.', 0, 'orbit', [
     '#f8e3a6',
     '#fbd3b6',
   ]),
-  words: cue('People say nice things. I just listen.', 1, 'listen', lilac),
-  contact: cue('Your turn. Say hello?', 0, 'offer', peach, 0.82, true),
+  results: cue('Numbers don’t lie. I checked.', 1, 'listen', lilac),
+  contact: cue('Your turn. Start a project?', 0, 'offer', peach, 0.82, true),
   lost: cue('Hmm. Where are we?', 0, 'orbit', lilac, 1, true),
 }
 for (const p of projects) cues[p.slug] = cue(p.says, -1, 'flow', p.colors)

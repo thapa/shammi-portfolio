@@ -14,3 +14,6 @@ Codex owns the Pimfolio client folder and all dependency changes.
 - Complete — Codex restored Pim in the scene, copy and branding. Archived the Curl experiment, removed Three.js and updated and ran the browser checks.
 
 No local implementation blockers. Publishing remains outside the requested work.
+
+- Complete — Claude finished the home page content pass from [home-spec](home-spec.md): `src/pages/index.astro`, `src/components/`, `src/data/`, `src/scene/scene.js`, `public/images/` and `doc/verify.mjs`. `/work` and case-study pages are deferred.
+- Next — `/work` index and case-study pages for Shammi's nine projects. They currently show the description, tech tags and one thumbnail, with empty story sections.

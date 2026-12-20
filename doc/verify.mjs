@@ -32,7 +32,14 @@ try {
   }
   const desktop = await capture('desktop')
   assert.match(await page.locator('.bubble .sr-only').textContent(), /I’m Pim/)
-  assert.doesNotMatch(await page.locator('main').innerText(), /\bCurl\b/)
+  assert.doesNotMatch(await page.locator('body').innerText(), /\b(Curl|Noa|Lisbon|Kind words)\b/)
+  assert.deepEqual(
+    await page.locator('main > section').evaluateAll((s) => s.map((el) => el.id)),
+    ['intro', 'work', 'services', 'process', 'about', 'results', 'contact'],
+  )
+  assert.equal(await page.locator('#services details').count(), 5)
+  assert.equal(await page.locator('#process li').count(), 5)
+  assert.equal(await page.locator('#results figure').count(), 3)
   assert.equal(await page.locator('[data-scene] canvas').count(), 1)
   assert.ok(await page.locator('[data-scene] canvas').evaluate(el => !!el.getContext('webgl')))
   const count = (image, x1, y1, x2, y2, test) => {
@@ -68,15 +75,14 @@ try {
   await page.waitForTimeout(1050)
   const right = await capture('pointer-right')
   assert.ok(faceX(right) > faceX(left) + 8, 'Pim did not follow the pointer')
-  const work = page.getByRole('link', { name: 'See the work' })
-  assert.ok(Math.abs((await work.boundingBox()).width - 160.3) < 1)
+  const work = page.getByRole('link', { name: 'See the results' })
   await work.click()
   await page.waitForFunction(
     () =>
       Math.abs(document.querySelector('#work').getBoundingClientRect().top) < 1,
   )
   await page.waitForFunction(() =>
-    document.querySelector('.bubble .sr-only').textContent.includes('Mentora'),
+    document.querySelector('.bubble .sr-only').textContent.includes('Unplugged'),
   )
   await page.evaluate(() => scrollTo({ top: 1280, behavior: 'instant' }))
   await page.waitForTimeout(1400)
@@ -85,12 +91,12 @@ try {
   assert.ok(count(workScene, 255, 260, 650, 600, glow) > 4000, 'Pim did not move to the left')
   await page.locator('a.project').first().click()
   await page.waitForURL(
-    (url) => url.pathname.replace(/\/$/, '') === '/work/mentora',
+    (url) => url.pathname.replace(/\/$/, '') === '/work/unplugged',
   )
-  assert.equal(await page.locator('h1').innerText(), 'Mentora')
+  assert.equal(await page.locator('h1').innerText(), 'Unplugged')
   await page.getByRole('link', { name: 'All projects' }).click()
   await page.waitForURL((url) => url.pathname.replace(/\/$/, '') === '/work')
-  assert.equal(await page.locator('a.project').count(), 3)
+  assert.equal(await page.locator('a.project').count(), 9)
   await capture('projects')
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
@@ -114,7 +120,7 @@ try {
   )
   assert.equal(
     await page.locator('#contact a').first().getAttribute('href'),
-    'mailto:hello@example.com',
+    'mailto:thapa.shammi@gmail.com',
   )
   for (const width of [320, 375, 809, 810, 1199, 1200, 1920]) {
     await page.setViewportSize({ width, height: 850 })

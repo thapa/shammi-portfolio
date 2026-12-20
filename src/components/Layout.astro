@@ -8,7 +8,7 @@ import Pill from './Pill.astro'
 import {social,explore} from '../data/links'
 const {title,description,image='/social.jpg'}=Astro.props
 const home=Astro.url.pathname==='/'?'':'/'
-const nav=[['Work','work','-rotate-4 bg-mint'],['About','hand','rotate-3 bg-lemon'],['Kind words','words','-rotate-2 bg-blue']]
+const nav=[['Work','work','-rotate-4 bg-mint'],['Services','product','rotate-2 bg-rose'],['About','hand','rotate-3 bg-lemon'],['Results','check','-rotate-2 bg-blue']]
 ---
 <!doctype html>
 <html lang="en">
@@ -32,7 +32,7 @@ const nav=[['Work','work','-rotate-4 bg-mint'],['About','hand','rotate-3 bg-lemo
     <nav class="pointer-events-auto flex h-fit w-full flex-col rounded-[28px] p-[5px] md:h-14 md:w-fit md:flex-row md:items-center md:gap-4 md:p-0">
       <div class="flex items-center justify-between">
         <a href="/" aria-label="Home" class="brand flex items-center gap-[9px]">
-          <Face/><span class="relative flex h-11 rotate-2 items-center rounded-2xl bg-white px-4 before:absolute before:-left-1.5 before:size-[13px] before:rotate-45 before:rounded-[3px] before:bg-white">Noa Hartwell</span>
+          <Face/><span class="relative flex h-11 rotate-2 items-center rounded-2xl bg-white px-4 before:absolute before:-left-1.5 before:size-[13px] before:rotate-45 before:rounded-[3px] before:bg-white">Shammi Thapa</span>
         </a>
         <button type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" class="surface relative grid size-11 place-items-center rounded-full md:hidden"><i></i><i></i></button>
       </div>
@@ -40,7 +40,7 @@ const nav=[['Work','work','-rotate-4 bg-mint'],['About','hand','rotate-3 bg-lemo
         <div class="flex flex-col items-start gap-2.5 px-2.5 py-[22px] md:flex-row md:items-center md:gap-1 md:p-0">
           {nav.map(([label,icon,color])=><a class:list={['sticker flex items-center gap-[7px] rounded-[14px] py-[9px] pr-[15px] pl-[11px]',color]} href={home+'#'+label.toLowerCase().replace(' ','-')}><Icon name={icon}/>{label}</a>)}
         </div>
-        <div class="flex flex-col md:rotate-2"><Button label="Say hello" href={home+'#contact'} icon="hand"/></div>
+        <div class="flex flex-col md:rotate-2"><Button label="Start a project" href={home+'#contact'} icon="hand"/></div>
       </div>
     </nav>
   </header>
@@ -49,15 +49,15 @@ const nav=[['Work','work','-rotate-4 bg-mint'],['About','hand','rotate-3 bg-lemo
     <div class="surface mx-auto flex max-w-[1160px] flex-col gap-10 rounded-[36px] px-6 py-7 md:gap-14 md:p-10">
       <div class="flex flex-col gap-9 md:flex-row md:gap-12">
         <div class="flex flex-1 flex-col items-start gap-[18px]">
-          <a class="small flex items-center gap-2.5" href="/"><Face/>Noa Hartwell</a>
-          <p class="copy max-w-[340px]">Soft worlds for kind brands. Based in Lisbon, working with teams everywhere.</p>
+          <a class="small flex items-center gap-2.5" href="/"><Face/>Shammi Thapa</a>
+          <p class="copy max-w-[340px]">CRO-minded Shopify and WordPress developer. Based in India, working with brands everywhere.</p>
           <Pill solid/>
         </div>
         <div class="grid grid-cols-2 gap-6 md:gap-12">
           {[explore,social].map((links,i)=><div class="flex flex-col items-start gap-3.5 md:w-40">
             <h3 class="small">{i?'Elsewhere':'Explore'}</h3>
-            {links.map(([label,href],j)=><a class="foot-link" href={href} target={i?'_blank':undefined}>
-              <Icon size={16} name={i?label.toLowerCase():['work','hand','words','mail'][j]}/>{label}
+            {links.map(([label,href,icon])=><a class="foot-link" href={href} target={i?'_blank':undefined}>
+              <Icon size={16} name={icon??label.toLowerCase()}/>{label}
             </a>)}
           </div>)}
         </div>

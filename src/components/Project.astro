@@ -8,14 +8,14 @@ const {project:p,mode='home'}=Astro.props
 <a class:list={['project block w-full min-w-0',mode]} href={'/work/'+p.slug} data-cue={mode==='home'?p.slug:undefined}>
   <article class="surface flex flex-col gap-3.5 rounded-[36px] p-3.5">
     <div class="cover overflow-hidden rounded-[22px]">
-      <img src={'/images/'+p.slug+'.jpg'} alt={p.photos[0].alt} class="size-full object-cover"/>
+      <img src={p.photos[0].src} alt={p.photos[0].alt} class="size-full object-cover"/>
     </div>
     <div class="info flex flex-col gap-3.5">
       <div class="summary flex">
         <div class="flex w-full min-w-0 flex-col gap-1">
           <span class="caption text-muted">{p.category}</span>
           <h3 class="sub">{p.title}</h3>
-          <p class="copy">{p.description}</p>
+          <p class="copy">{p.tagline}</p>
         </div>
         <Button label="View project"/>
       </div>
