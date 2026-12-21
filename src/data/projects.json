@@ -44,21 +44,23 @@
         "alt": "Unplugged homepage in a browser on orange"
       },
       {
-        "src": "/images/projects/unplugged/inner.jpg",
-        "alt": "Unplugged product page in a browser"
-      },
-      {
         "src": "/images/projects/unplugged/mobile.jpg",
         "alt": "Unplugged homepage on a phone"
-      },
-      {
-        "src": "/images/projects/unplugged/logo.jpg",
-        "alt": "Unplugged logo"
       }
     ],
     "tagline": "Shopify Plus checkout, theme blocks and A/B tests for an electronics brand.",
     "brand": "#ED5834",
-    "thumb": "/images/projects/unplugged.jpg"
+    "thumb": "/images/projects/unplugged.jpg",
+    "desktop": {
+      "src": "/images/projects/unplugged/desktop.jpg",
+      "alt": "Unplugged homepage"
+    },
+    "pages": [
+      {
+        "src": "/images/projects/unplugged/page.jpg",
+        "alt": "Unplugged product page"
+      }
+    ]
   },
   {
     "slug": "ifhi",
@@ -109,14 +111,6 @@
       {
         "src": "/images/projects/ifhi/cover.jpg",
         "alt": "IFHI homepage in a browser on blue"
-      },
-      {
-        "src": "/images/projects/ifhi/inner.jpg",
-        "alt": "IFHI hospital infrastructure solution page in a browser"
-      },
-      {
-        "src": "/images/projects/ifhi/logo.jpg",
-        "alt": "IFHI logo"
       }
     ],
     "tagline": "A custom WordPress block theme and plugin, built from Figma, for a hospital engineering firm in Portugal.",
@@ -144,7 +138,17 @@
           "title": "The FAQ accordion"
         }
       ]
-    }
+    },
+    "desktop": {
+      "src": "/images/projects/ifhi/desktop.jpg",
+      "alt": "IFHI homepage"
+    },
+    "pages": [
+      {
+        "src": "/images/projects/ifhi/page.jpg",
+        "alt": "IFHI hospital infrastructure solution page"
+      }
+    ]
   },
   {
     "slug": "planet-protein",
@@ -234,14 +238,6 @@
       {
         "src": "/images/projects/authority-partners/cover.jpg",
         "alt": "Authority Partners homepage in a browser on lime green"
-      },
-      {
-        "src": "/images/projects/authority-partners/inner.jpg",
-        "alt": "Authority Partners services page in a browser"
-      },
-      {
-        "src": "/images/projects/authority-partners/logo.jpg",
-        "alt": "Authority Partners logo"
       }
     ],
     "tagline": "A WordPress and Elementor build from Figma, with HubSpot forms, for a software engineering firm.",
@@ -269,7 +265,17 @@
           "title": "The HubSpot contact form"
         }
       ]
-    }
+    },
+    "desktop": {
+      "src": "/images/projects/authority-partners/desktop.jpg",
+      "alt": "Authority Partners homepage"
+    },
+    "pages": [
+      {
+        "src": "/images/projects/authority-partners/page.jpg",
+        "alt": "Authority Partners services page"
+      }
+    ]
   },
   {
     "slug": "vixen-and-fox",

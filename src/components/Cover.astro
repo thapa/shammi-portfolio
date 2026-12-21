@@ -1,0 +1,93 @@
+---
+// Case-study cover drawn in CSS: a light brand gradient, the project name as a faded wordmark along the bottom,
+// and a browser frame around a plain 1440 x 900 screenshot (doc/capture-client.mjs, copied to public/images/projects/<slug>/desktop.jpg
+// for the cover and page.jpg for the inner page).
+interface Props { title: string; brand: string; shot: { src: string; alt: string }; lazy?: boolean }
+const { title, brand, shot, lazy = false } = Astro.props
+---
+<div class="cover relative h-[250px] overflow-hidden rounded-[22px] md:h-[460px] lg:h-[640px]" style={`--brand:${brand};--len:${title.length}`}>
+  <span class="mark" aria-hidden="true">{title}</span>
+  <div class="frame">
+    <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    <img src={shot.src} alt={shot.alt} width="1440" height="900" loading={lazy?'lazy':undefined}/>
+  </div>
+</div>
+<style>
+  .cover {
+    container-type: size;
+    /* The name is as tall as 60% of the card, but never wider than about 92% of it. */
+    --fs: min(60cqh, calc(92cqw / (var(--len) * 0.5)));
+    background:
+      radial-gradient(110% 80% at 15% 0%, color-mix(in oklab, var(--brand) 14%, white), transparent 70%),
+      linear-gradient(180deg, color-mix(in oklab, var(--brand) 26%, var(--color-paper)), color-mix(in oklab, var(--brand) 16%, var(--color-paper)));
+  }
+  .mark {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 14%;
+    white-space: nowrap;
+    font-size: var(--fs);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    color: #ffffffd9;
+    user-select: none;
+  }
+  .frame {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    width: 70%;
+    /* Keep the screenshot's proportions. If it is too tall, crop the bottom so the frame still overlaps the top of the name. */
+    max-height: calc(92% - max(6%, var(--fs) * 0.42));
+    translate: -50% 0;
+    overflow: hidden;
+    border-radius: clamp(8px, 1.4cqw, 16px);
+    background: #f4f2f0;
+    box-shadow:
+      0 0 0 1px #17151f14,
+      0 30px 60px -30px #17151f59,
+      0 12px 24px -16px #17151f33;
+  }
+  .chrome {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: clamp(3px, 0.55cqw, 7px);
+    height: clamp(14px, 3.1cqw, 34px);
+    padding-inline: clamp(6px, 1.3cqw, 15px);
+  }
+  .chrome i {
+    width: clamp(4px, 0.75cqw, 9px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ff6159;
+  }
+  .chrome i:nth-child(2) {
+    background: #ffbd2e;
+  }
+  .chrome i:nth-child(3) {
+    background: #28c941;
+  }
+  .chrome b {
+    position: absolute;
+    left: 50%;
+    width: 32%;
+    height: 48%;
+    translate: -50% 0;
+    border-radius: 99px;
+    background: #e6e2de;
+  }
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 809.98px) {
+    .frame {
+      top: 9%;
+      width: 82%;
+    }
+  }
+</style>

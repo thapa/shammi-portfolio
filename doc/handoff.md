@@ -108,3 +108,16 @@ Open:
   - Full-page review of /work/ifhi at 1440, 960 and 390 px: no console or network errors, and no horizontal overflow.
   - The phone galleries of IFHI and Authority Partners were re-checked.
 - Not checked: the live ifhi.pt itself (unreachable from here).
+
+## Coded desktop covers on 2026-12-21
+
+- New `src/components/Cover.astro` draws each desktop screenshot on a light brand gradient blended with the page colour. A CSS browser frame holds the screenshot, and the project name runs as a faded wordmark along the bottom.
+  - The name's size is `min(60cqh, 92cqw / (length x 0.5))`, so short names are tall and long names fit the width.
+  - The frame keeps the screenshot's proportions and always overlaps the top of the name.
+- `projects.json`: Unplugged, Authority Partners and IFHI gained `desktop` (the cover shot) and `pages` (the inner-page shot), each a plain 1440 x 900 capture. The images are `public/images/projects/<slug>/desktop.jpg` and `page.jpg`, copied from `doc/output/captures/<slug>/`.
+- The logo card was removed from those three pages, and the framed `inner.jpg` and `logo.jpg` files were deleted. `cover.jpg` stays only as the social share image.
+- Unplugged still shows its baked `mobile.jpg` until it gets the phone gallery.
+- Checks:
+  - Build passed.
+  - `doc/verify.mjs` passed.
+  - The three case-study pages were reviewed full-page at 1440, 960 and 390 px: no console or network errors, and no horizontal overflow.

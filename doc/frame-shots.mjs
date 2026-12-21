@@ -1,4 +1,6 @@
 // Frame raw captures on the project's brand colour, in the spirit of Pimfolio's case-study mockups.
+// Since 2026-12-21 the full case studies draw their desktop shots in CSS (src/components/Cover.astro) and phones in
+// src/components/Phones.astro, so only cover.jpg is still used, as the page's social share image.
 // Usage: node doc/frame-shots.mjs <slug>
 // Reads doc/output/captures/<slug>/{desktop,inner,mobile}.jpg, the project's logo card and its `brand` colour
 // from src/data/projects.json. Writes cover.jpg, inner.jpg, mobile.jpg and logo.jpg to public/images/projects/<slug>/.

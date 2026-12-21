@@ -55,3 +55,7 @@
 - IFHI is the fourth featured project and the strongest WordPress story: a native block theme and plugin with no page builder. Shammi confirmed the full scope, so the copy claims it all: the HTML prototype from the client's Figma, the build, the SEO migration, the cookie banner, content entry and the launch.
 - Screenshots come from the Hostinger staging copy, which matches the live site. ifhi.pt is not reachable from India.
 - No performance numbers in the copy until Shammi shares measured ones. The result states what the docs support: launched, editable in the block editor, old URLs redirected, and checked at four widths with automated script tests.
+
+## 2026-12-21 (Coded covers)
+
+- Shammi asked for the dark baked backgrounds to go. Desktop screenshots now sit on a coded, light brand gradient with the project name as a background wordmark, following the Pimfolio Mentora cover. The logo card at the end of the full case studies is removed at Shammi's request.
