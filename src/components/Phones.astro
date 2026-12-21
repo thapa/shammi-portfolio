@@ -1,0 +1,76 @@
+---
+// Three phone screens on coded cards: one large tilted phone with a headline, two smaller ones that run off the card.
+// The phone frame, island and every background are CSS. The images are plain 390 x 844 screenshots (doc/capture-mobile.mjs).
+type Shot = { src: string; alt: string; label: string; title: string }
+interface Props { title: string; shots: Shot[]; brand: string }
+const { title, shots, brand } = Astro.props
+const [lead, ...rest] = shots
+---
+<div class="phones surface grid gap-2.5 rounded-[28px] p-2.5 md:grid-cols-2 md:gap-3.5 md:rounded-[36px] md:p-3.5 lg:h-[760px] lg:grid-cols-[7fr_5fr] lg:grid-rows-2" style={`--brand:${brand}`}>
+  <figure class="card lead-card flex flex-col overflow-hidden rounded-[20px] p-6 md:col-span-2 md:rounded-[22px] md:p-8 lg:col-span-1 lg:row-span-2 lg:p-10">
+    <figcaption class="flex flex-col gap-1"><span class="caption text-muted">{lead.label}</span><span class="small">{lead.title}</span></figcaption>
+    <div class="flex flex-1 items-center justify-center py-10 lg:py-6">
+      <div class="phone -rotate-6 [--w:200px] md:[--w:230px] lg:[--w:240px]"><div class="screen"><img src={lead.src} alt={lead.alt} loading="lazy" width="390" height="844"/></div></div>
+    </div>
+    <p class="sub max-w-[440px]">{title}</p>
+  </figure>
+  {rest.map((shot,i)=><figure class:list={['card relative flex h-[440px] flex-col overflow-hidden rounded-[20px] p-6 md:h-[460px] md:rounded-[22px] md:p-8 lg:h-auto',i?'tint-b':'tint-a']}>
+    <figcaption class="flex flex-col gap-1"><span class="caption text-muted">{shot.label}</span><span class="small">{shot.title}</span></figcaption>
+    <div class="absolute inset-x-0 top-[120px] flex justify-center md:top-[130px] lg:top-[112px]">
+      <div class="phone [--w:220px] lg:[--w:200px]"><div class="screen"><img src={shot.src} alt={shot.alt} loading="lazy" width="390" height="844"/></div></div>
+    </div>
+  </figure>)}
+</div>
+<style>
+  .lead-card {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--brand) 42%, white), color-mix(in oklab, var(--brand) 7%, white) 78%);
+  }
+  .tint-a {
+    background: color-mix(in oklab, var(--brand) 14%, white);
+    box-shadow: inset 0 0 0 1px #17151f0f;
+  }
+  .tint-b {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--color-blue) 80%, white), color-mix(in oklab, var(--color-blue) 45%, white));
+  }
+  .phone {
+    --pad: calc(var(--w) * 0.032);
+    width: var(--w);
+    flex-shrink: 0;
+    padding: var(--pad);
+    border-radius: calc(var(--w) * 0.155);
+    background: #17151f;
+    box-shadow:
+      0 40px 70px -30px #17151f80,
+      0 14px 28px -14px #17151f59,
+      inset 0 0 0 1.5px #ffffff26;
+  }
+  .screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 390 / 844;
+    overflow: hidden;
+    border-radius: calc(var(--w) * 0.125);
+    background: #17151f;
+    padding-top: calc(var(--w) * 0.11);
+  }
+  .screen::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--w) * 0.03);
+    left: 50%;
+    width: 31%;
+    height: calc(var(--w) * 0.058);
+    translate: -50% 0;
+    border-radius: 99px;
+    background: #000;
+  }
+  .screen img {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    object-fit: cover;
+    object-position: top;
+  }
+</style>

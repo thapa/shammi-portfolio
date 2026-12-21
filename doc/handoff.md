@@ -77,3 +77,14 @@ Open:
 - `src/data/projects.json`: full story, year 2025, role, brand #C1D82E, caption, five points and the result. Framed images in `public/images/projects/authority-partners/` (desktop home, services page, mobile, logo).
 - `doc/capture-client.mjs` now hides HubSpot's cookie banner (`#hs-eu-cookie-confirmation`).
 - Checks: build passed (12 pages); `doc/verify.mjs` passed on the production preview; full-page review at 1440 and 390 px with no console or network errors and no horizontal overflow.
+
+## Coded phone gallery on 2026-12-21
+
+- New `src/components/Phones.astro`: three phone screens on cards, after the story. One large tilted phone with a headline, plus two smaller phones that run off their cards. It follows the Pimfolio mobile-card reference. The phone frame, the island and all backgrounds are CSS, tinted from the project's `brand` colour. The images are plain screenshots.
+- `projects.json` gets an optional `phones` field: `{ title, shots: [{ src, alt, label, title }] }`. Authority Partners uses home, careers (open roles) and contact (HubSpot form). Its baked `mobile.jpg` is gone from `photos` and from disk.
+- New `doc/capture-mobile.mjs`: run it from PowerShell, not Git Bash, which rewrites `/path` arguments. Each screen is `name=/path[@selector]`. The popup-closing helper moved to `doc/settle.mjs` and is shared with `capture-client.mjs`.
+- Checks:
+  - Build passed (12 pages).
+  - `doc/verify.mjs` passed on the production preview.
+  - The section was reviewed at 1440, 960 and 390 px: no console or network errors, and no horizontal overflow.
+- Open: Unplugged still uses the baked `mobile.jpg`. It can move to `phones` with two more captures.

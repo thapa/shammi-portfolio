@@ -154,17 +154,36 @@
         "alt": "Authority Partners services page in a browser"
       },
       {
-        "src": "/images/projects/authority-partners/mobile.jpg",
-        "alt": "Authority Partners homepage on a phone"
-      },
-      {
         "src": "/images/projects/authority-partners/logo.jpg",
         "alt": "Authority Partners logo"
       }
     ],
     "tagline": "A WordPress and Elementor build from Figma, with HubSpot forms, for a software engineering firm.",
     "thumb": "/images/projects/authority-partners.jpg",
-    "brand": "#C1D82E"
+    "brand": "#C1D82E",
+    "phones": {
+      "title": "The mobile layouts match the Figma, screen by screen.",
+      "shots": [
+        {
+          "src": "/images/projects/authority-partners/phone-home.jpg",
+          "alt": "Authority Partners homepage on a phone",
+          "label": "Mobile · 390",
+          "title": "Home, on a phone"
+        },
+        {
+          "src": "/images/projects/authority-partners/phone-careers.jpg",
+          "alt": "Authority Partners open roles list on a phone",
+          "label": "Mobile · careers",
+          "title": "Open roles, with search and filters"
+        },
+        {
+          "src": "/images/projects/authority-partners/phone-contact.jpg",
+          "alt": "Authority Partners HubSpot contact form on a phone",
+          "label": "Mobile · contact",
+          "title": "The HubSpot contact form"
+        }
+      ]
+    }
   },
   {
     "slug": "vixen-and-fox",
