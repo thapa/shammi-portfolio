@@ -1,8 +1,17 @@
-<span class="face relative block size-9 shrink-0 -rotate-[8deg] rounded-full" aria-hidden="true"></span>
+<span class="face relative block size-9 shrink-0 -rotate-[8deg] rounded-full" aria-hidden="true">
+  <i class="eye left"></i><i class="eye right"></i>
+  <svg viewBox="0 0 36 36" class="pointer-events-none absolute inset-0 size-full overflow-visible">
+    <rect x="4.8" y="10.4" width="11.2" height="9.2" rx="4.4" fill="rgba(255,255,255,0.12)" stroke="#17151f" stroke-width="1.65"/>
+    <rect x="20.0" y="10.4" width="11.2" height="9.2" rx="4.4" fill="rgba(255,255,255,0.12)" stroke="#17151f" stroke-width="1.65"/>
+    <path d="M16.0 14.0 Q18 13.4 20.0 14.0" fill="none" stroke="#17151f" stroke-width="1.65" stroke-linecap="round"/>
+    <path d="M15.6 24.0 Q18 25.9 20.4 24.0" fill="none" stroke="#17151f" stroke-width="1.55" stroke-linecap="round"/>
+  </svg>
+</span>
 <style>
-.face{background:radial-gradient(circle at 32% 26%,#f4e3ee,#a3b3f4 62%);transition:scale .25s}
-.face:before,.face:after{content:'';position:absolute;top:37.5%;left:32.5%;width:13%;height:25%;border-radius:50%;background:#17151f;translate:var(--look-x,0) var(--look-y,0);animation:blink 4s infinite}
-.face:after{left:54.5%}
+.face{background:radial-gradient(circle at 30% 42%,#ff6427 0%,#f590c0 28%,#f4e3ee 58%,#a3b3f4 90%);transition:scale .25s}
+.eye{position:absolute;top:35%;left:25.5%;width:11.5%;height:20%;border-radius:50%;background:#17151f;translate:var(--look-x,0) var(--look-y,0);animation:blink 4s infinite}
+.eye.right{left:63%}
 a:hover .face{scale:1.07}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.05)}}
+@media(prefers-reduced-motion:reduce){.eye{animation:none;translate:none}}
 </style>

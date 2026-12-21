@@ -39,7 +39,7 @@ export function renderer(canvas) {
     )
   }
   gl.uniform1f(loc('Soft'), 0.25)
-  return ({ time, figure, head, body, glow, speech, blink, eye, sky, pebbles, colors, blend, reduced }) => {
+  return ({ time, figure, head, body, glow, speech, blink, eye, sky, pebbles, colors, blend, arm, reduced }) => {
     gl.viewport(0, 0, canvas.width, canvas.height)
     gl.uniform2f(loc('Res'), canvas.width, canvas.height)
     gl.uniform1f(loc('Time'), time)
@@ -60,6 +60,7 @@ export function renderer(canvas) {
     gl.uniform3fv(loc('Eye'), eye)
     gl.uniform2f(loc('Grain'), 0.055, +!reduced)
     gl.uniform1f(loc('PebK'), blend)
+    gl.uniform1f(loc('Arm'), arm)
     gl.uniform4fv(loc('Peb[0]'), pebbles.flat())
     gl.uniform3fv(loc('PebCol[0]'), colors.flat())
     gl.drawArrays(gl.TRIANGLES, 0, 3)

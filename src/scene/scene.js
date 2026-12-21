@@ -107,11 +107,11 @@ function particles(mode, time, side) {
 // Project a point on Pim's head with the same camera and rotations as the shader.
 function project([x, y, z], { head, body, figure }) {
   const rotate = (a, b, t) => [a * cos(t) - b * sin(t), a * sin(t) + b * cos(t)]
-  ;[x, y] = rotate(x * 1.12, y * 1.12, -head[2])
-  ;[y, z] = rotate(y, z * 1.12, head[1])
+  ;[x, y] = rotate(x * 1.02, y * 1.02, -head[2])
+  ;[y, z] = rotate(y, z * 1.02, head[1])
   ;[x, z] = rotate(x, z, -head[0])
   ;[x, z] = rotate(x, z, -body[0])
-  ;[x, y] = rotate(x, y + 1.46, body[1])
+  ;[x, y] = rotate(x, y + 1.435, body[1])
   const scale = figure[2] / ((4 - z) * 0.4986)
   return [figure[0] + scale * x, figure[1] + scale * (y - 1.3)]
 }
@@ -170,6 +170,7 @@ export function mountScene(root) {
     blend: 0.1,
     pebbles: drift,
     speech: 0,
+    arm: 0,
     reduced,
   }
   function resize() {
@@ -255,7 +256,7 @@ export function mountScene(root) {
         : baseScale
     state.figure = blend(
       state.figure,
-      [offset, -0.5 + 0.311 * scale - (compact ? 0.05 : 0), scale],
+      [offset, -0.5 + 0.311 * scale - (compact ? 0.015 : 0), scale],
       rate(2.4),
     )
     if (typed < says.length) {
@@ -279,11 +280,11 @@ export function mountScene(root) {
     })
     state.body = blend(
       state.body,
-      [look[0] * 0.28 + mx * 0.06 + state.head[0] * 0.18, look[2] * 0.6, 0],
+      [look[0] * 0.34 + mx * 0.07 + state.head[0] * 0.22, look[2] * 0.6, 0],
       rate(2.2),
     )
     state.body[2] = 0.006 * sin(t * 1.35)
-    state.glow = project([0, 0.25, 0.2], state)
+    state.glow = project([-0.06, 0.24, 0.2], state)
     blinkIn -= dt
     if (blinkIn < 0) blinkIn = 2.2 + Math.random() * 3.5
     state.blink = !reduced && blinkIn < 0.14 ? sin((PI * blinkIn) / 0.14) : 0
@@ -294,6 +295,7 @@ export function mountScene(root) {
     )
     state.sky = state.sky.map((v, i) => blend(v, current.sky[i], rate(1.6)))
     state.blend = mix(state.blend, offer ? 0.2 : 0.1, rate(2))
+    state.arm = mix(state.arm, offer ? 1 : state.speech * 0.45, rate(3.2))
     state.colors = state.colors.map((v, i) =>
       blend(v, (offer ? offering : palette)[i], rate(1.8)),
     )
@@ -304,7 +306,7 @@ export function mountScene(root) {
         : blend(old, target, rate(offer || mode === 'drift' ? 1.9 : 3.4))
     })
     draw?.(state)
-    const [u, v] = project([0, lateral ? 0.36 : 0.72, 0], state),
+    const [u, v] = project([0, lateral ? 0.32 : 0.64, 0], state),
       r = 0.16 * state.figure[2] * h
     const x = w / 2 + u * h + lateral * r * 1.02,
       y = h / 2 - v * h

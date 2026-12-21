@@ -59,3 +59,10 @@
 ## 2026-12-21 (Coded covers)
 
 - Shammi asked for the dark baked backgrounds to go. Desktop screenshots now sit on a coded, light brand gradient with the project name as a background wordmark, following the Pimfolio Mentora cover. The logo card at the end of the full case studies is removed at Shammi's request.
+
+## 2026-12-22 (Developer Pim mascot on branch `feat/pim-dev`)
+
+- Created branch `feat/pim-dev` from `redesign` (`69edbec`) to test a developer-shaped Pim mascot based on Shammi's uploaded reference, while preserving Pim's original grainy coral-pink-lavender WebGL SDF texture (`#a3b3f4`, `#f4e3ee`, `#ff6427`, `#f590c0`, `#17151f`) and floating orbs.
+- Sculpted the full developer silhouette in `src/scene/pim.glsl`: wide rounded head, sleek dark-framed glasses with lens sheen, glossy eyes with specular highlights and a small smile, over-ear headphones around the neck, cozy matte charcoal-lavender hoodie with kangaroo pocket and `</>` emblem, backpack behind the shoulders, open laptop with `</>` lid emblem, and stubby rounded legs on a soft ground contact shadow.
+- Updated head projection (`HEAD_S = 1.02`), body turn, arm lift (`uArm`), and compact mobile vertical offset in `src/scene/scene.js` and `src/scene/renderer.js`.
+- Added glasses and smile to `src/components/Face.astro`, and regenerated `public/favicon.png`, `public/favicon-dark.png`, `public/apple.png`, and `public/social.jpg` from the updated shader and hero.

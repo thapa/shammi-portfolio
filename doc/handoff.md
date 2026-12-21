@@ -126,3 +126,26 @@ Open:
   - The name is uppercase. A small script in `Cover.astro` fits it to 90% of the card's width (capped at 70% of its height) once the font loads and on resize. CSS gives a close first guess without JavaScript.
   - The name may be partly hidden behind the frame. That is intended.
   - Checks: `doc/verify.mjs` passed, and the covers were reviewed at 1440, 960 and 390 px with no errors.
+
+## Developer Pim mascot on 2026-12-22 (branch `feat/pim-dev`)
+
+Created branch `feat/pim-dev` off `redesign` (`69edbec`) to test the developer-shaped Pim mascot while keeping Pim's original grainy coral-pink-lavender WebGL SDF texture and floating orbs.
+
+### Changed areas
+
+- `src/scene/pim.glsl`: sculpted the rounded head, dark-framed glasses with lens sheen, eyes with highlights and small smile, over-ear headphones around the neck, matte charcoal-lavender hoodie with kangaroo pocket and `</>` chest badge, backpack with shoulder straps, open laptop with `</>` emblem, stubby legs, and soft contact shadow.
+- `src/scene/renderer.js` and `src/scene/scene.js`: wired `uArm` lift uniform, adjusted head projection (`HEAD_S = 1.02`), increased torso turn slightly so the backpack peeks out, and tuned compact mobile vertical placement.
+- `src/components/Face.astro`: added Pim's rounded developer glasses and smile over the existing coral-pink-lavender avatar.
+- `public/favicon.png` (512 × 512), `public/favicon-dark.png` (512 × 512), `public/apple.png` (180 × 180), and `public/social.jpg` (1200 × 630): regenerated from the updated shader and live hero.
+- `doc/verify.mjs`: added hoodie and leg pixel checks alongside the glowing face, pointer tracking, `#work` side movement, mobile render, breakpoint widths, and 404 checks.
+
+### Checks completed
+
+- `npm.cmd run build` (with `ASTRO_TELEMETRY_DISABLED=1`): built all 13 static routes cleanly.
+- `node doc/verify.mjs http://127.0.0.1:4327`: passed WebGL, CTA width, anchor scrolling, sticky cards, case study, mobile menu, 320–1920 px breakpoint widths, and 404 checks with zero console/network errors.
+- Visually reviewed desktop (hero, pointer left/right, `#work`, `#contact`, `/work/ifhi`, `404`), mobile (`390 × 844`), favicons, Apple touch icon, and `public/social.jpg`.
+
+### Not run / next steps
+
+- Safari, Firefox, and physical mobile devices were not tested.
+- `feat/pim-dev` is committed locally (alongside `feat/kibo`) and has not been pushed to `origin`. Review `feat/pim-dev` against `redesign` and `feat/kibo` to choose or refine the preferred mascot.

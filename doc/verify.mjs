@@ -56,9 +56,11 @@ try {
     return pixels
   }
   const glow = (r, g, b) => r - g > 65 && r > 185
+  const hoodie = (r, g, b) => b < 165 && r < 145 && b - r > 10
   const lavender = (r, g, b) => b - r > 23 && b > 184 && g > 135
-  assert.ok(count(desktop, 830, 280, 1130, 530, glow) > 5000, 'Missing Pim’s face')
-  assert.ok(count(desktop, 920, 650, 1130, 860, lavender) > 15000, 'Missing Pim’s shoulders')
+  assert.ok(count(desktop, 830, 280, 1130, 530, glow) > 3500, 'Missing Pim’s face')
+  assert.ok(count(desktop, 900, 560, 1160, 800, hoodie) > 15000, 'Missing Pim’s hoodie')
+  assert.ok(count(desktop, 920, 770, 1130, 890, lavender) > 1500, 'Missing Pim’s legs')
   const faceX = image => {
     let sum = 0, count = 0
     for (let x = 790; x < 1190; x++) {
@@ -92,7 +94,7 @@ try {
   await page.waitForTimeout(1400)
   assert.equal((await page.locator('a.project').first().boundingBox()).y, 112)
   const workScene = await capture('work')
-  assert.ok(count(workScene, 255, 260, 650, 600, glow) > 4000, 'Pim did not move to the left')
+  assert.ok(count(workScene, 255, 260, 650, 600, glow) > 3000, 'Pim did not move to the left')
   await page.locator('a.project').first().click()
   await page.waitForURL(
     (url) => url.pathname.replace(/\/$/, '') === '/work/unplugged',
@@ -107,7 +109,7 @@ try {
   await page.waitForTimeout(1700)
   const mobile = await capture('mobile')
   assert.ok(
-    count(mobile, 60, 460, 320, 680, glow) > 1800,
+    count(mobile, 60, 440, 320, 720, glow) > 1500,
     'Pim did not render on mobile',
   )
   const menu = page.getByRole('button', { name: 'Menu' })
