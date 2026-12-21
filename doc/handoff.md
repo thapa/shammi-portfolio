@@ -71,3 +71,9 @@ Open:
 - Review quotes and developer outcome numbers from Shammi.
 - Claims to confirm: "200+ projects", the MK TechSoft title, "Who owns the code? You do", and the client regions in Contact (US, Europe, Australia).
 - IFHI case study once the new build is live.
+
+## Authority Partners case study on 2026-12-21
+
+- `src/data/projects.json`: full story, year 2025, role, brand #C1D82E, caption, five points and the result. Framed images in `public/images/projects/authority-partners/` (desktop home, services page, mobile, logo).
+- `doc/capture-client.mjs` now hides HubSpot's cookie banner (`#hs-eu-cookie-confirmation`).
+- Checks: build passed (12 pages); `doc/verify.mjs` passed on the production preview; full-page review at 1440 and 390 px with no console or network errors and no horizontal overflow.

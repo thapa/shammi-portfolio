@@ -106,46 +106,65 @@
   {
     "slug": "authority-partners",
     "title": "Authority Partners",
-    "description": "IT consulting firm. Custom WordPress build with Elementor, HubSpot CRM lead capture, and a responsive design tuned for enterprise buyers.",
+    "description": "Software engineering firm. A WordPress and Elementor build from Figma, with ACF content types, custom Elementor widgets and HubSpot forms.",
     "category": "WordPress",
     "featured": true,
     "stack": [
       "WordPress",
       "Elementor",
+      "ACF Pro",
       "HubSpot",
-      "Responsive",
-      "Custom Elements",
-      "Speed Optimization"
+      "Custom widgets",
+      "Figma"
     ],
     "tags": [
-      "HubSpot leads",
-      "Speed tuned"
+      "HubSpot forms",
+      "Custom widgets"
     ],
     "icons": [
       "mail",
-      "time"
+      "matrix"
     ],
     "colors": [
       "rgb(197, 212, 250)",
       "rgb(220, 203, 243)"
     ],
-    "says": "Authority Partners wanted enterprise leads. The forms go straight to HubSpot.",
+    "says": "Authority Partners came as a Figma file. Every form goes to HubSpot.",
     "link": "https://authoritypartners.com/",
-    "year": "",
-    "role": "WordPress development",
-    "caption": "",
-    "brief": "IT consulting firm. Custom WordPress build with Elementor, HubSpot CRM lead capture, and a responsive design tuned for enterprise buyers.",
-    "made": "",
-    "points": [],
-    "result": "",
+    "year": "2025",
+    "role": "WordPress and Elementor development",
+    "caption": "built straight from the Figma",
+    "brief": "Authority Partners is a software engineering and consulting firm. Their designer had a new site ready in Figma, and the client wanted to run it himself after launch: edit service pages, post Insights articles and add jobs without waiting on a developer. That set the platform. WordPress with Elementor for visual editing, and HubSpot for every form, because their sales pipeline already lived there.",
+    "made": "I built the whole site from the Figma file, working with the client’s designer to match it at every breakpoint. Structured content lives in ACF, layouts in Elementor, and the parts Elementor doesn’t handle well became custom widgets. The client edits content in one place and the design holds.",
+    "points": [
+      "Every page built from the Figma: home, services, Insights, careers and company pages",
+      "A careers section on a custom post type, with ACF fields for each job",
+      "Custom Elementor widgets for the components the design repeats",
+      "HubSpot forms embedded across the site: contact, careers, newsletter and gated downloads",
+      "Responsive layouts that match the Figma on desktop, tablet and mobile"
+    ],
+    "result": "Launched on time, fast at launch, and matching the design on every screen size. In late 2026 the client’s team moved the site to React and kept the design and layout as I built them.",
     "photos": [
       {
-        "src": "/images/projects/authority-partners.jpg",
+        "src": "/images/projects/authority-partners/cover.jpg",
+        "alt": "Authority Partners homepage in a browser on lime green"
+      },
+      {
+        "src": "/images/projects/authority-partners/inner.jpg",
+        "alt": "Authority Partners services page in a browser"
+      },
+      {
+        "src": "/images/projects/authority-partners/mobile.jpg",
+        "alt": "Authority Partners homepage on a phone"
+      },
+      {
+        "src": "/images/projects/authority-partners/logo.jpg",
         "alt": "Authority Partners logo"
       }
     ],
-    "tagline": "A WordPress build with HubSpot lead capture for an IT consulting firm.",
-    "thumb": "/images/projects/authority-partners.jpg"
+    "tagline": "A WordPress and Elementor build from Figma, with HubSpot forms, for a software engineering firm.",
+    "thumb": "/images/projects/authority-partners.jpg",
+    "brand": "#C1D82E"
   },
   {
     "slug": "vixen-and-fox",

@@ -39,3 +39,9 @@
 - Headline: "Shopify and WordPress, built properly."
 - Agency client work appears only anonymised, with no names, logos, links or agency name. IFHI (ifhi.pt) is Shammi's own work and will become a case study.
 - Contact uses a WhatsApp link instead of a public phone number. No prices on the site. A Lab section for concept and motion work is deferred.
+
+## 2026-12-21 (Authority Partners case study)
+
+- Written from Shammi's answers: 2025 WordPress build from the client designer's Figma, Elementor chosen so the client could manage the site himself, ACF custom post type and fields, custom Elementor widgets, embedded HubSpot forms (contact, careers, newsletter, gated downloads), launched on time, fast and responsive at launch.
+- The Wayback Machine shows WordPress and Elementor through at least 17 Nov 2026 and a React (Vite) app by 21 Dec 2026 with the same design. The case study says so in one line, so nobody reads it as a claim to the React code. Screenshots come from the live React site because the design is unchanged.
+- No page counts in the copy: the sitemap grew from 18 pages (April 2025) to 40 (September 2025), and who added the later pages is unknown.

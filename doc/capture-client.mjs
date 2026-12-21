@@ -22,10 +22,10 @@ async function settle(page) {
   await page.waitForTimeout(1200)
   // Hide small fixed widgets in the bottom corners (cookie, chat and accessibility buttons).
   await page.addStyleTag({
-    content: `#onetrust-consent-sdk,#ot-sdk-btn-floating,access-widget-ui,#accessibilityWidget,.uwy,#usercentrics-root,.needsclick.kl-teaser,#gorgias-chat-container,#intercom-container,.intercom-lightweight-app,#tidio-chat,#shopify-chat{display:none!important}`,
+    content: `#onetrust-consent-sdk,#hs-eu-cookie-confirmation,#ot-sdk-btn-floating,access-widget-ui,#accessibilityWidget,.uwy,#usercentrics-root,.needsclick.kl-teaser,#gorgias-chat-container,#intercom-container,.intercom-lightweight-app,#tidio-chat,#shopify-chat{display:none!important}`,
   })
   await page.evaluate(() => {
-    for (const el of document.querySelectorAll('#onetrust-consent-sdk,#ot-sdk-btn-floating,access-widget-ui,#accessibilityWidget,.uwy,#usercentrics-root,#gorgias-chat-container,#intercom-container,.intercom-lightweight-app,#tidio-chat,#shopify-chat')) el.remove()
+    for (const el of document.querySelectorAll('#onetrust-consent-sdk,#hs-eu-cookie-confirmation,#ot-sdk-btn-floating,access-widget-ui,#accessibilityWidget,.uwy,#usercentrics-root,#gorgias-chat-container,#intercom-container,.intercom-lightweight-app,#tidio-chat,#shopify-chat')) el.remove()
     const walk = (root, host) => {
       for (const el of root.querySelectorAll('*')) {
         if (el.shadowRoot) walk(el.shadowRoot, host ?? el)
