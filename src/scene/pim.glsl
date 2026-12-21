@@ -101,17 +101,37 @@ float sdGlasses(vec3 q) {
     return min(min(rim, bridge), min(armL, armR));
 }
 
+// Detailed over-ear headphones: dark plush oval ear-pads, metallic silver housings, and neckband.
+float sdHeadphonePad(vec3 p) {
+    vec3 cp = vec3(abs(p.x), p.y, p.z) - vec3(0.186, 0.056, 0.104);
+    cp.xz = rot(-0.52) * cp.xz;
+    cp.xy = rot(-0.22) * cp.xy;
+    vec3 pq = cp - vec3(-0.010, 0.0, 0.0);
+    pq.y *= 0.86;
+    float donut = length(vec2(length(pq.yz) - 0.044, pq.x)) - 0.021;
+    float inner = sdEllipsoid(cp - vec3(-0.012, 0.0, 0.0), vec3(0.012, 0.044, 0.040));
+    return min(donut, inner);
+}
+
+float sdHeadphoneMetal(vec3 p) {
+    vec3 hp = vec3(abs(p.x), p.y, p.z);
+    // Neckband curving behind the neck above the hoodie collar into the cup yokes
+    float band = sdCapsule(hp, vec3(0.0, 0.106, -0.165), vec3(0.135, 0.110, -0.125), 0.018);
+    band = smin(band, sdCapsule(hp, vec3(0.135, 0.110, -0.125), vec3(0.198, 0.102, -0.025), 0.017), 0.022);
+    band = smin(band, sdCapsule(hp, vec3(0.198, 0.102, -0.025), vec3(0.214, 0.078, 0.072), 0.015), 0.018);
+    band = smin(band, sdCapsule(hp, vec3(0.214, 0.078, 0.072), vec3(0.212, 0.058, 0.100), 0.013), 0.012);
+    vec3 cp = hp - vec3(0.186, 0.056, 0.104);
+    cp.xz = rot(-0.52) * cp.xz;
+    cp.xy = rot(-0.22) * cp.xy;
+    vec3 sq = cp - vec3(0.016, 0.0, 0.0);
+    sq.y *= 0.86;
+    float housing = length(vec2(max(length(sq.yz) - 0.044, 0.0), abs(sq.x) - 0.008)) - 0.011;
+    float cap = length(vec2(max(length(sq.yz) - 0.028, 0.0), abs(sq.x - 0.012) - 0.004)) - 0.006;
+    return min(band, min(housing, cap));
+}
+
 float sdHeadphones(vec3 p) {
-    // Over-ear headphones resting around the neck, cups oriented inward along collarbones
-    vec3 nb = p - vec3(0.0, 0.095, -0.025);
-    nb.yz = rot(-0.38) * nb.yz;
-    float band = max(sdTorus(nb, vec2(0.195, 0.020)), p.z - 0.065);
-    vec3 cp = vec3(abs(p.x), p.y, p.z) - vec3(0.188, 0.062, 0.088);
-    cp.xz = rot(0.95) * cp.xz;
-    cp.xy = rot(0.18) * cp.xy;
-    float pad = sdEllipsoid(cp, vec3(0.034, 0.066, 0.066));
-    float shell = sdEllipsoid(cp - vec3(0.024, 0.0, 0.0), vec3(0.025, 0.056, 0.056));
-    return min(band, min(pad, shell));
+    return min(sdHeadphonePad(p), sdHeadphoneMetal(p));
 }
 
 float sdHoodie(vec3 p) {
@@ -120,10 +140,10 @@ float sdHoodie(vec3 p) {
     float body = sdEllipsoid(p - vec3(0.0, -0.09, -0.005), vec3(0.25, 0.16, 0.195 + br));
     body = smin(body, sdEllipsoid(p - vec3(0.0, -0.22, 0.0), vec3(0.23, 0.175, 0.185 + br)), 0.08);
     body = smin(body, sdRoundBox(p - vec3(0.0, -0.335, 0.0), vec3(0.155, 0.024, 0.125), 0.032), 0.035);
-    // Rolled hood rim around neck
-    vec3 hc = p - vec3(0.0, 0.042, -0.042);
+    // Rolled hood rim around neck (tucked cleanly beneath the headphone band)
+    vec3 hc = p - vec3(0.0, 0.026, -0.042);
     hc.yz = rot(-0.30) * hc.yz;
-    body = smin(body, sdTorus(hc, vec2(0.175, 0.048)), 0.045);
+    body = smin(body, sdTorus(hc, vec2(0.165, 0.042)), 0.042);
     // Front kangaroo pocket
     float pocket = sdRoundBox(p - vec3(0.0, -0.245, 0.155), vec3(0.108, 0.054, 0.036), 0.026);
     body = smin(body, pocket, 0.022);
@@ -191,7 +211,7 @@ float mapFig(vec3 p) {
         hd = min(sdHeadSkin(q), sdGlasses(q)) * HEAD_S;
     }
 
-    float hp = length(b - vec3(0.0, 0.07, 0.02)) - 0.32;
+    float hp = length(b - vec3(0.0, 0.07, -0.02)) - 0.34;
     float hpd = hp > 0.20 ? hp : sdHeadphones(b);
 
     float bp = length(b - vec3(0.0, -0.15, -0.20)) - 0.38;
@@ -338,14 +358,21 @@ void main() {
         vec3 skinCol = alb * shade;
         skinCol = mix(skinCol, alb, clamp(core * 0.6 * gi, 0.0, 1.0));
 
-        // Soft matte charcoal-lavender developer gear (hoodie, headphones, backpack, laptop)
+        // Soft matte charcoal-lavender developer gear (hoodie, backpack, laptop) + distinct headphones
         float isGear = 1.0 - smoothstep(-0.008, 0.008, dGear - dSkin);
         float isGlass = 1.0 - smoothstep(-0.004, 0.004, dGlass - min(dSkin, dGear));
         vec3 gearBase = mix(vec3(0.28, 0.27, 0.37), vec3(0.41, 0.39, 0.52), smoothstep(-0.36, 0.12, b.y));
-        float isPhonesOrLap = 1.0 - smoothstep(-0.005, 0.005, min(dPhones, dLap) - min(dHoodie, dPack));
-        gearBase = mix(gearBase, vec3(0.48, 0.46, 0.60), isPhonesOrLap * 0.62);
+        float isLap = 1.0 - smoothstep(-0.005, 0.005, dLap - min(dHoodie, dPack));
+        gearBase = mix(gearBase, vec3(0.46, 0.44, 0.58), isLap * 0.55);
+        float dPad = sdHeadphonePad(b);
+        float dMetal = sdHeadphoneMetal(b);
+        float isPad = 1.0 - smoothstep(-0.003, 0.003, dPad - min(min(dHoodie, dPack), dMetal));
+        float isMetal = 1.0 - smoothstep(-0.003, 0.003, dMetal - min(min(dHoodie, dPack), dPad));
+        gearBase = mix(gearBase, vec3(0.17, 0.16, 0.23), isPad);
+        gearBase = mix(gearBase, vec3(0.62, 0.62, 0.76), isMetal);
         vec3 bounceTint = mix(vec3(0.86, 0.87, 0.99), mix(uGlowHalo, uGlowCore, 0.35), smoothstep(0.12, -0.04, b.y) * 0.35);
         vec3 gearCol = gearBase * mix(vec3(0.74, 0.76, 0.90), vec3(1.12, 1.08, 1.15), key * 0.7 + skyl * 0.3) * bounceTint;
+        gearCol += isMetal * vec3(0.22, 0.23, 0.28) * (pow(max(dot(n, LIGHT), 0.0), 6.0) + fres * 0.65);
 
         // Crisp glowing "</>" badge centered on upper hoodie chest and on laptop lid
         float chestMark = 1.0 - smoothstep(0.0, 0.0045, sdCodeMark(b.xy - vec2(0.0, -0.088), 0.045));

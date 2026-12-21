@@ -59,7 +59,7 @@ try {
   const hoodie = (r, g, b) => b < 165 && r < 145 && b - r > 10
   const lavender = (r, g, b) => b - r > 23 && b > 184 && g > 135
   assert.ok(count(desktop, 830, 280, 1130, 530, glow) > 3500, 'Missing Pim’s face')
-  assert.ok(count(desktop, 900, 560, 1160, 800, hoodie) > 15000, 'Missing Pim’s hoodie')
+  assert.ok(count(desktop, 900, 560, 1160, 800, hoodie) > 10000, 'Missing Pim’s hoodie')
   assert.ok(count(desktop, 920, 770, 1130, 890, lavender) > 1500, 'Missing Pim’s legs')
   const faceX = image => {
     let sum = 0, count = 0

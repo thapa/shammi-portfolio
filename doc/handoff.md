@@ -133,7 +133,7 @@ Created branch `feat/pim-dev` off `redesign` (`69edbec`) to test the developer-s
 
 ### Changed areas
 
-- `src/scene/pim.glsl`: sculpted the rounded head, dark-framed glasses with lens sheen, eyes with highlights and small smile, over-ear headphones around the neck, matte charcoal-lavender hoodie with kangaroo pocket and `</>` chest badge, backpack with shoulder straps, open laptop with `</>` emblem, stubby legs, and soft contact shadow.
+- `src/scene/pim.glsl`: sculpted the rounded head, dark-framed glasses with lens sheen, eyes with highlights and small smile, multi-part over-ear headphones around the neck (dark oval plush cushions, metallic silver-lavender outer housings, and an arched headband seated above the hoodie collar), matte charcoal-lavender hoodie with kangaroo pocket and `</>` chest badge, backpack with shoulder straps, open laptop with `</>` emblem, stubby legs, and soft contact shadow.
 - `src/scene/renderer.js` and `src/scene/scene.js`: wired `uArm` lift uniform, adjusted head projection (`HEAD_S = 1.02`), increased torso turn slightly so the backpack peeks out, and tuned compact mobile vertical placement.
 - `src/components/Face.astro`: added Pim's rounded developer glasses and smile over the existing coral-pink-lavender avatar.
 - `public/favicon.png` (512 × 512), `public/favicon-dark.png` (512 × 512), `public/apple.png` (180 × 180), and `public/social.jpg` (1200 × 630): regenerated from the updated shader and live hero.
