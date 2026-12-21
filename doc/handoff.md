@@ -50,3 +50,24 @@ To do another project: `node doc/capture-client.mjs <slug> <url> [full inner-pag
 Checks completed: build of 12 pages; `doc/verify.mjs` passed on the production preview; full-page screenshots of `/work/unplugged` at 1440 and 390 px reviewed with no console or network errors.
 
 Open: Unplugged's result and metrics need Shammi's numbers. The `/work` filter (All / Shopify / WordPress) is not built yet.
+
+## Home copy rewrite on 2026-12-21
+
+Changed areas:
+- `src/data/services.ts`: six services (Shopify, WordPress, apps and plugins, speed and care, CRO and landing pages, interactive builds), plain-language process steps, a fourth proof card ("70+ sites shipped on time"), grouped skills, FAQ, ways to work together, and an empty `reviews` list.
+- `src/pages/index.astro`: new headline and lead, fact chips replace the unsourced metric chips, new section copy, Results renamed Proof (`#proof`), a hidden reviews block, a new FAQ section (`#faq`), "Three ways to work together" under Process, WhatsApp and Upwork links in Contact, new title and description, and Person, ProfessionalService and FAQPage JSON-LD.
+- `src/data/links.ts`: phone replaced by `whatsapp`; `upwork` added; footer links include Proof and FAQ.
+- `src/components/Experience.astro` (grouped skills), `Layout.astro` (nav Proof, footer copy), `Contact.astro` (copy, WhatsApp button), `src/scene/scene.js` (new Pim lines, `proof` and `faq` cues).
+- `doc/verify.mjs` and `doc/capture-home.mjs` follow the new sections.
+
+Checks run:
+- `npm.cmd run build`: 12 pages, passed.
+- `node doc/verify.mjs http://127.0.0.1:4327` against the production preview: passed.
+- Section screenshots at 1440, 960 and 390 px reviewed. The ways-to-work cards first sat in Contact and covered Pim, so they moved under Process. No horizontal overflow at 390 px.
+
+Not run: Safari, Firefox, physical devices, a structured-data validator.
+
+Open:
+- Review quotes and developer outcome numbers from Shammi.
+- Claims to confirm: "200+ projects", the MK TechSoft title, "Who owns the code? You do", and the client regions in Contact (US, Europe, Australia).
+- IFHI case study once the new build is live.

@@ -16,4 +16,5 @@ Codex owns the Pimfolio client folder and all dependency changes.
 No local implementation blockers. Publishing remains outside the requested work.
 
 - Complete — Claude finished the home page content pass from [home-spec](home-spec.md): `src/pages/index.astro`, `src/components/`, `src/data/`, `src/scene/scene.js`, `public/images/` and `doc/verify.mjs`. `/work` and case-study pages are deferred.
+- Complete — Home copy rewrite (2026-12-21, Claude): developer-first positioning from the content audit. Waiting on Shammi for review quotes and developer outcome numbers; both have hidden slots in `src/data/services.ts`.
 - In progress — Case studies: Unplugged pilot complete. Next are Planet Protein and Authority Partners (full), then the six lean pages and the `/work` filter.

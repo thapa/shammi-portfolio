@@ -1,5 +1,7 @@
 # Home page content spec
 
+> Superseded in part on 2026-12-21 by the copy rewrite in [content-audit](content-audit.md): the positioning is now developer first, `#results` is `#proof`, a `#faq` section sits before Contact, and the phone number is a WhatsApp link. The current section order is intro, work, services, process, about, proof, faq, contact.
+
 Approved 2026-12-20. This round fills the home page with Shammi Thapa's content from [shammi.vercel.app](https://shammi.vercel.app/). The Pimfolio look, Pim, motion and layout system stay. The site stays static: no form, no backend, no theme toggle, no chat.
 
 Out of scope for now: the `/work` index and case-study pages. They read the same `src/data/projects.json`, so they will show the new projects in a sparse state until they get their own pass.

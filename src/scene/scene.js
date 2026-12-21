@@ -31,26 +31,27 @@ const peach = ['#f3cbdd', '#fbd3b6'],
   lilac = ['#c5d4fa', '#dccbf3']
 const cues = {
   intro: cue(
-    'Hi, I’m Pim. Scroll and I’ll show you what converts.',
+    'Hi, I’m Pim. Scroll and I’ll show you around.',
     1,
     'drift',
     peach,
   ),
-  work: cue('These stores were built to sell. Have a look.', -1, 'flow', [
+  work: cue('These were built to last. Have a look.', -1, 'flow', [
     '#c5e8cb',
     '#f8e3a6',
   ]),
-  services: cue('Pick a problem. Shammi has a fix.', 1, 'listen', [
+  services: cue('Themes, plugins, apps. Pick one.', 1, 'listen', [
     '#c5e8cb',
     '#c5d4fa',
   ]),
   process: cue('Five steps. No surprises.', -1, 'flow', ['#f8e3a6', '#f3cbdd']),
-  about: cue('Meet the human who reads the data.', 0, 'orbit', [
+  about: cue('Meet the human who writes the code.', 0, 'orbit', [
     '#f8e3a6',
     '#fbd3b6',
   ]),
-  results: cue('Numbers don’t lie. I checked.', 1, 'listen', lilac),
-  contact: cue('Your turn. Start a project?', 0, 'offer', peach, 0.82, true),
+  proof: cue('Real numbers. Real clients.', 1, 'listen', lilac),
+  faq: cue('Good questions. Shammi answered them.', -1, 'flow', ['#c5e8cb', '#f8e3a6']),
+  contact: cue('Your turn. What are we building?', 0, 'offer', peach, 0.82, true),
   lost: cue('Hmm. Where are we?', 0, 'orbit', lilac, 1, true),
 }
 for (const p of projects) cues[p.slug] = cue(p.says, -1, 'flow', p.colors)

@@ -35,11 +35,15 @@ try {
   assert.doesNotMatch(await page.locator('body').innerText(), /\b(Curl|Noa|Lisbon|Kind words)\b/)
   assert.deepEqual(
     await page.locator('main > section').evaluateAll((s) => s.map((el) => el.id)),
-    ['intro', 'work', 'services', 'process', 'about', 'results', 'contact'],
+    ['intro', 'work', 'services', 'process', 'about', 'proof', 'faq', 'contact'],
   )
-  assert.equal(await page.locator('#services details').count(), 5)
-  assert.equal(await page.locator('#process li').count(), 5)
-  assert.equal(await page.locator('#results figure').count(), 3)
+  assert.equal(await page.locator('#process ol li').count(), 5)
+  assert.equal(await page.locator('#process ul li').count(), 3)
+  assert.equal(await page.locator('#proof figure').count(), 4)
+  assert.equal(await page.locator('#faq details').count(), 7)
+  assert.equal(await page.locator('#services details').count(), 6)
+  assert.equal(await page.locator('a[href^="https://wa.me/"]').count(), 1)
+  assert.equal(await page.locator('script[type="application/ld+json"]').count(), 1)
   assert.equal(await page.locator('[data-scene] canvas').count(), 1)
   assert.ok(await page.locator('[data-scene] canvas').evaluate(el => !!el.getContext('webgl')))
   const count = (image, x1, y1, x2, y2, test) => {
@@ -75,7 +79,7 @@ try {
   await page.waitForTimeout(1050)
   const right = await capture('pointer-right')
   assert.ok(faceX(right) > faceX(left) + 8, 'Pim did not follow the pointer')
-  const work = page.getByRole('link', { name: 'See the results' })
+  const work = page.getByRole('link', { name: 'See the work' })
   await work.click()
   await page.waitForFunction(
     () =>

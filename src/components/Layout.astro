@@ -8,7 +8,7 @@ import Pill from './Pill.astro'
 import {social,explore} from '../data/links'
 const {title,description,image='/social.jpg'}=Astro.props
 const home=Astro.url.pathname==='/'?'':'/'
-const nav=[['Work','work','-rotate-4 bg-mint'],['Services','product','rotate-2 bg-rose'],['About','hand','rotate-3 bg-lemon'],['Results','check','-rotate-2 bg-blue']]
+const nav=[['Work','work','-rotate-4 bg-mint'],['Services','product','rotate-2 bg-rose'],['About','hand','rotate-3 bg-lemon'],['Proof','check','-rotate-2 bg-blue']]
 ---
 <!doctype html>
 <html lang="en">
@@ -50,7 +50,7 @@ const nav=[['Work','work','-rotate-4 bg-mint'],['Services','product','rotate-2 b
       <div class="flex flex-col gap-9 md:flex-row md:gap-12">
         <div class="flex flex-1 flex-col items-start gap-[18px]">
           <a class="small flex items-center gap-2.5" href="/"><Face/>Shammi Thapa</a>
-          <p class="copy max-w-[340px]">CRO-minded Shopify and WordPress developer. Based in India, working with brands everywhere.</p>
+          <p class="copy max-w-[340px]">Shopify and WordPress developer. Custom themes, plugins, apps, speed work and CRO. Based in India, working with brands everywhere.</p>
           <Pill solid/>
         </div>
         <div class="grid grid-cols-2 gap-6 md:gap-12">

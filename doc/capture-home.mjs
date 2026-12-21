@@ -7,7 +7,7 @@ const baseURL = process.argv[2] ?? 'http://127.0.0.1:4345'
 const out = new URL('./output/home/', import.meta.url)
 await fs.mkdir(out, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
-const ids = ['intro', 'work', 'services', 'process', 'about', 'results', 'contact']
+const ids = ['intro', 'work', 'services', 'process', 'about', 'proof', 'faq', 'contact']
 try {
   for (const [w, h] of [[1440, 900], [960, 900], [390, 844]]) {
     const page = await browser.newPage({ baseURL, viewport: { width: w, height: h } })
