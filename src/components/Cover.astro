@@ -15,8 +15,6 @@ const { title, brand, shot, lazy = false } = Astro.props
 <style>
   .cover {
     container-type: size;
-    /* The name is as tall as 60% of the card, but never wider than about 92% of it. */
-    --fs: min(60cqh, calc(92cqw / (var(--len) * 0.5)));
     background:
       radial-gradient(110% 80% at 15% 0%, color-mix(in oklab, var(--brand) 14%, white), transparent 70%),
       linear-gradient(180deg, color-mix(in oklab, var(--brand) 26%, var(--color-paper)), color-mix(in oklab, var(--brand) 16%, var(--color-paper)));
@@ -25,9 +23,11 @@ const { title, brand, shot, lazy = false } = Astro.props
     position: absolute;
     left: 50%;
     bottom: 0;
-    translate: -50% 14%;
+    translate: -50% 12%;
     white-space: nowrap;
-    font-size: var(--fs);
+    text-transform: uppercase;
+    /* A first guess for 90% of the card's width; the script below fits it exactly once the font has loaded. */
+    font-size: min(70cqh, calc(90cqw / (var(--len) * 0.68)));
     line-height: 0.8;
     letter-spacing: -0.05em;
     color: #ffffffd9;
@@ -35,11 +35,11 @@ const { title, brand, shot, lazy = false } = Astro.props
   }
   .frame {
     position: absolute;
-    top: 8%;
+    top: 7%;
     left: 50%;
-    width: 70%;
-    /* Keep the screenshot's proportions. If it is too tall, crop the bottom so the frame still overlaps the top of the name. */
-    max-height: calc(92% - max(6%, var(--fs) * 0.42));
+    width: 91%;
+    /* Keep the screenshot's proportions and crop its bottom, leaving the lower part of the card for the name. */
+    max-height: 78%;
     translate: -50% 0;
     overflow: hidden;
     border-radius: clamp(8px, 1.4cqw, 16px);
@@ -84,10 +84,17 @@ const { title, brand, shot, lazy = false } = Astro.props
     width: 100%;
     height: auto;
   }
-  @media (max-width: 809.98px) {
-    .frame {
-      top: 9%;
-      width: 82%;
-    }
-  }
 </style>
+<script>
+  // Fit each name to 90% of its card's width (and at most 70% of its height), whatever the word's length.
+  const fit = (mark: HTMLElement) => {
+    const card = mark.parentElement!
+    mark.style.fontSize = ''
+    const size = (parseFloat(getComputedStyle(mark).fontSize) * card.clientWidth * 0.9) / mark.offsetWidth
+    mark.style.fontSize = Math.min(size, card.clientHeight * 0.7) + 'px'
+  }
+  const marks = [...document.querySelectorAll<HTMLElement>('.cover .mark')]
+  const observer = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target.querySelector('.mark')!)))
+  marks.forEach((mark) => observer.observe(mark.parentElement!))
+  document.fonts.ready.then(() => marks.forEach(fit))
+</script>

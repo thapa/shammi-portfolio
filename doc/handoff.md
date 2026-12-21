@@ -121,3 +121,8 @@ Open:
   - Build passed.
   - `doc/verify.mjs` passed.
   - The three case-study pages were reviewed full-page at 1440, 960 and 390 px: no console or network errors, and no horizontal overflow.
+- Follow-up the same day, at Shammi's request:
+  - The frame is larger: 91% of the card's width, starting 7% from the top, at most 78% of the card's height (the screenshot's bottom is cropped).
+  - The name is uppercase. A small script in `Cover.astro` fits it to 90% of the card's width (capped at 70% of its height) once the font loads and on resize. CSS gives a close first guess without JavaScript.
+  - The name may be partly hidden behind the frame. That is intended.
+  - Checks: `doc/verify.mjs` passed, and the covers were reviewed at 1440, 960 and 390 px with no errors.
