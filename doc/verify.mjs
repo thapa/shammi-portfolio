@@ -100,7 +100,7 @@ try {
   assert.equal(await page.locator('h1').innerText(), 'Unplugged')
   await page.getByRole('link', { name: 'All projects' }).click()
   await page.waitForURL((url) => url.pathname.replace(/\/$/, '') === '/work')
-  assert.equal(await page.locator('a.project').count(), 9)
+  assert.equal(await page.locator('a.project').count(), 10)
   await capture('projects')
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')

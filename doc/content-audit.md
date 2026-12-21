@@ -171,4 +171,4 @@ Still needed from Shammi:
 1. Two to four Upwork review quotes (first name and brand type).
 2. Real numbers for developer outcomes: one speed before/after, one migration, any rescue.
 3. Whether "200+ projects" and the MK TechSoft title are right.
-4. IFHI: whether the new build is live on ifhi.pt yet (the site did not respond on 2026-12-21), and any outcome worth stating.
+4. ~~IFHI: whether the new build is live~~ Answered 2026-12-21: it is live on ifhi.pt (which does not connect from India); screenshots come from the Hostinger staging copy. Any measured outcome is still welcome.

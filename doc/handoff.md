@@ -88,3 +88,23 @@ Open:
   - `doc/verify.mjs` passed on the production preview.
   - The section was reviewed at 1440, 960 and 390 px: no console or network errors, and no horizontal overflow.
 - Open: Unplugged still uses the baked `mobile.jpg`. It can move to `phones` with two more captures.
+
+## IFHI case study on 2026-12-21
+
+- `src/data/projects.json`: new featured `ifhi` entry, second in the list, so the home page alternates Shopify and WordPress. Full story, eight points, result, brand #177EC2, colours blue and mint, phone gallery (menu, home, FAQ).
+- Facts came from the IFHI project folder (`C:/Users/thapa/Local Sites/ifhi/app/public`: README, docs/SESSION_STATE.md, docs/SEO-AEO-GEO-PLAN.md, plugin source) and Shammi's answers:
+  - The design came from the client's Figma, and Shammi built the HTML prototype.
+  - Shammi did the SEO migration, the cookie banner, content entry, hosting and launch.
+  - The site is live.
+- The "before" (WordPress 6.1, Jupiter, WPBakery, Slider Revolution, WPML) comes from the Wayback Machine snapshot of 14 Aug 2026. The 27-block count is the number of `block.json` files in `ifhi-blocks/src`.
+- Images:
+  - Captured from the Hostinger staging copy (cornflowerblue-termite-523529.hostingersite.com), because ifhi.pt does not connect from here. Framed covers, the logo card `public/images/projects/ifhi.jpg` (white logo on #177EC2) and phone screens are in `public/images/projects/ifhi/`.
+  - `doc/settle.mjs` now also clicks "Rejeitar" cookie buttons. `doc/capture-mobile.mjs` gained `!selector` to click before capturing (used for the menu).
+- `Phones.astro` takes an `accent` (the project's second colour) for the last card, so blue brands get a contrasting card. Authority Partners' last card is now lilac.
+- `doc/verify.mjs`: the /work card count is now 10.
+- Checks:
+  - Build passed (13 pages).
+  - `doc/verify.mjs` passed on the production preview.
+  - Full-page review of /work/ifhi at 1440, 960 and 390 px: no console or network errors, and no horizontal overflow.
+  - The phone galleries of IFHI and Authority Partners were re-checked.
+- Not checked: the live ifhi.pt itself (unreachable from here).

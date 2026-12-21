@@ -1,12 +1,12 @@
 ---
 // Three phone screens on coded cards: one large tilted phone with a headline, two smaller ones that run off the card.
-// The phone frame, island and every background are CSS. The images are plain 390 x 844 screenshots (doc/capture-mobile.mjs).
+// The phone frame, island and every background are CSS: the large and first small card use `brand`, the last uses `accent`. The images are plain 390 x 844 screenshots (doc/capture-mobile.mjs).
 type Shot = { src: string; alt: string; label: string; title: string }
-interface Props { title: string; shots: Shot[]; brand: string }
-const { title, shots, brand } = Astro.props
+interface Props { title: string; shots: Shot[]; brand: string; accent?: string }
+const { title, shots, brand, accent = '#c5d4fa' } = Astro.props
 const [lead, ...rest] = shots
 ---
-<div class="phones surface grid gap-2.5 rounded-[28px] p-2.5 md:grid-cols-2 md:gap-3.5 md:rounded-[36px] md:p-3.5 lg:h-[760px] lg:grid-cols-[7fr_5fr] lg:grid-rows-2" style={`--brand:${brand}`}>
+<div class="phones surface grid gap-2.5 rounded-[28px] p-2.5 md:grid-cols-2 md:gap-3.5 md:rounded-[36px] md:p-3.5 lg:h-[760px] lg:grid-cols-[7fr_5fr] lg:grid-rows-2" style={`--brand:${brand};--accent:${accent}`}>
   <figure class="card lead-card flex flex-col overflow-hidden rounded-[20px] p-6 md:col-span-2 md:rounded-[22px] md:p-8 lg:col-span-1 lg:row-span-2 lg:p-10">
     <figcaption class="flex flex-col gap-1"><span class="caption text-muted">{lead.label}</span><span class="small">{lead.title}</span></figcaption>
     <div class="flex flex-1 items-center justify-center py-10 lg:py-6">
@@ -30,7 +30,7 @@ const [lead, ...rest] = shots
     box-shadow: inset 0 0 0 1px #17151f0f;
   }
   .tint-b {
-    background: linear-gradient(180deg, color-mix(in oklab, var(--color-blue) 80%, white), color-mix(in oklab, var(--color-blue) 45%, white));
+    background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 85%, white), color-mix(in oklab, var(--accent) 45%, white));
   }
   .phone {
     --pad: calc(var(--w) * 0.032);

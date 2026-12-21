@@ -54,7 +54,7 @@ const [cover,...shots]=p.photos
           </div>
         </section>
       </div>
-      {p.phones&&<Phones title={p.phones.title} shots={p.phones.shots} brand={p.brand}/>}
+      {p.phones&&<Phones title={p.phones.title} shots={p.phones.shots} brand={p.brand} accent={p.colors[1]}/>}
       {shots.length>0&&<div class="grid gap-4 md:gap-6 lg:gap-8">
         {shots.map(shot=><div class="surface rounded-[28px] p-2.5 md:rounded-[36px] md:p-3.5">
           <img {...shot} loading="lazy" class="h-56 w-full rounded-[20px] object-cover md:h-[486px] md:rounded-[22px] lg:h-[740px]"/>

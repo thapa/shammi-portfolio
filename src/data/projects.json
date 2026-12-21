@@ -61,6 +61,92 @@
     "thumb": "/images/projects/unplugged.jpg"
   },
   {
+    "slug": "ifhi",
+    "title": "IFHI",
+    "description": "Hospital engineering firm in Portugal. A custom WordPress block theme and plugin built from Figma, with 27 custom blocks, ACF content types and a full SEO migration.",
+    "category": "WordPress",
+    "featured": true,
+    "stack": [
+      "WordPress",
+      "Block theme",
+      "Custom blocks",
+      "ACF Pro",
+      "GSAP",
+      "Yoast SEO",
+      "Figma"
+    ],
+    "tags": [
+      "Custom blocks",
+      "SEO migration"
+    ],
+    "icons": [
+      "matrix",
+      "link"
+    ],
+    "colors": [
+      "rgb(197, 212, 250)",
+      "rgb(197, 232, 203)"
+    ],
+    "says": "IFHI has 27 custom blocks. I counted them twice.",
+    "link": "https://ifhi.pt/",
+    "year": "2026",
+    "role": "WordPress development, from Figma to launch",
+    "caption": "a block theme, no page builder",
+    "brief": "IFHI (Infraestruturas Hospitalares Inovadoras) engineers hospital infrastructure in Portugal: medical gas systems, clinical spaces and equipment. Their old site ran on WordPress 6.1 with the Jupiter theme, WPBakery, Slider Revolution and WPML. The client came with a new design in Figma. The job was to build it in WordPress so the IFHI team could edit every page in the block editor and the design would still hold.",
+    "made": "I built an HTML prototype from the Figma first, and the client approved it. Then I turned it into a native WordPress block theme with a companion plugin. The theme owns the look. The plugin owns the blocks and the content model, so the content survives a theme change. There is no page builder: every section is a block I wrote, with settings the team can change in the editor and a preview that matches the live page.",
+    "points": [
+      "27 custom blocks in a plugin: heroes, solution grids and catalogs, project carousels, FAQ accordions, feature sliders and more",
+      "Custom post types for projects and solutions, with ACF Pro fields kept in code",
+      "One shared section system, so every block uses the same widths, spacing and backgrounds",
+      "Motion with GSAP and Lenis smooth scrolling that respects reduced-motion settings",
+      "Contact and project forms in modals, and a mobile menu that opens as a bottom sheet",
+      "An RGPD cookie banner with Google Consent Mode v2, with text the client edits in Settings",
+      "The SEO migration: Portuguese URLs, redirects from every old URL, Yoast setup and FAQ answers rewritten so search engines and AI tools can quote them",
+      "Content entry, staging on Hostinger and the launch on ifhi.pt"
+    ],
+    "result": "Live on ifhi.pt, in Portuguese for visitors. The IFHI team builds and edits pages with blocks made for their design, and links to the old site land on the matching new pages. Every block was checked at four screen widths, and the header, menu and motion scripts have automated tests.",
+    "photos": [
+      {
+        "src": "/images/projects/ifhi/cover.jpg",
+        "alt": "IFHI homepage in a browser on blue"
+      },
+      {
+        "src": "/images/projects/ifhi/inner.jpg",
+        "alt": "IFHI hospital infrastructure solution page in a browser"
+      },
+      {
+        "src": "/images/projects/ifhi/logo.jpg",
+        "alt": "IFHI logo"
+      }
+    ],
+    "tagline": "A custom WordPress block theme and plugin, built from Figma, for a hospital engineering firm in Portugal.",
+    "thumb": "/images/projects/ifhi.jpg",
+    "brand": "#177EC2",
+    "phones": {
+      "title": "Every block checked at phone width, down to the menu.",
+      "shots": [
+        {
+          "src": "/images/projects/ifhi/phone-menu.jpg",
+          "alt": "IFHI mobile menu open as a bottom sheet",
+          "label": "Mobile · 390",
+          "title": "The menu opens as a bottom sheet"
+        },
+        {
+          "src": "/images/projects/ifhi/phone-home.jpg",
+          "alt": "IFHI homepage on a phone",
+          "label": "Mobile · home",
+          "title": "Home, on a phone"
+        },
+        {
+          "src": "/images/projects/ifhi/phone-faq.jpg",
+          "alt": "IFHI FAQ accordion on a phone",
+          "label": "Mobile · FAQ",
+          "title": "The FAQ accordion"
+        }
+      ]
+    }
+  },
+  {
     "slug": "planet-protein",
     "title": "Planet Protein",
     "description": "DTC plant-based protein brand. Custom Shopify theme with nutrition modules, subscriptions for recurring orders, and collection filtering via Shopify APIs.",

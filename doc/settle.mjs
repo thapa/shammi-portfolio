@@ -1,7 +1,7 @@
 // Close the common popups (newsletter, cookie and region prompts) so they don't cover the page.
 export async function settle(page) {
   await page.waitForTimeout(4000)
-  for (const name of [/decline|reject|necessary only/i, /no,? thanks|close|dismiss|×|✕/i]) {
+  for (const name of [/decline|reject|rejeitar|necessary only/i, /no,? thanks|close|dismiss|×|✕/i]) {
     for (const b of await page.getByRole('button', { name }).all()) {
       if (await b.isVisible().catch(() => false)) await b.click({ timeout: 1000 }).catch(() => {})
     }
