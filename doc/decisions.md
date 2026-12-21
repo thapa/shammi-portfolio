@@ -32,3 +32,10 @@
 - Hybrid depth: all nine projects get lean pages from existing copy. The three featured projects (Unplugged, Planet Protein, Authority Partners) get a full story and result once Shammi supplies notes and real numbers. "The result" appears only with real data.
 - Live client URLs come from the old site's project details and are stored in `projects.json`.
 - Case-study images are live captures of the client sites (`doc/capture-client.mjs`, raw files in the ignored `doc/output/captures/`), framed on the project's `brand` colour by `doc/frame-shots.mjs`. Common cookie, chat and accessibility widgets are removed before capture. Cards keep the logo thumbnail through the `thumb` field.
+
+## 2026-12-21 (positioning and content audit)
+
+- Repositioned from "CRO-minded developer" to a Shopify and WordPress developer who builds, extends, fixes and speeds up sites, with CRO as one service. Full reasoning in [content-audit](content-audit.md).
+- Headline: "Shopify and WordPress, built properly."
+- Agency client work appears only anonymised, with no names, logos, links or agency name. IFHI (ifhi.pt) is Shammi's own work and will become a case study.
+- Contact uses a WhatsApp link instead of a public phone number. No prices on the site. A Lab section for concept and motion work is deferred.

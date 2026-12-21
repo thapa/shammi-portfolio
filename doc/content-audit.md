@@ -18,6 +18,7 @@ Evidence from Shammi's projects, freelance profile and working notes:
 | WordPress plugins | Divi 5 custom modules plugin, Elementor add-ons, a pricing-feed updater, a mortgage/QMI calculator, listing feeds to Zillow and Realtor | **No** |
 | Speed, stability and care | Stabilisation engagements, NitroPack and Cloudflare cache issues, revision caps fixing 500 errors, WP-CLI operations on live sites, rollback-ready changelogs | **No** (only a line inside Shopify card) |
 | Migrations and moves | Platform moves (Wix/Squarespace to Shopify or Webflow), a Replit/Next.js transfer, staging to live runbooks | **No** |
+| Custom WordPress platform (IFHI, ifhi.pt) | Native block theme plus a companion plugin with 35 custom blocks, `ifhi_project` and `ifhi_solution` post types, ACF Pro content model, Portuguese-only front end, GDPR cookie banner with Google Consent Mode v2, SEO/AEO/GEO plan with Yoast and redirects, performance rules and automated tests. No page builder. | **No** (strongest WordPress showcase; candidate featured case study) |
 | JavaScript apps | Next.js app (site prompt architect), React/Vite planner with Playwright tests, a learning app with Hindi support, the old portfolio itself (React, Supabase, admin panel, serverless API, AI chat) | **No** |
 | Motion and interactive front-end | Astro + GSAP + ScrollTrigger + Lenis builds, Three.js and WebGL (this site's Pim shader, a 3D character, product scenes), scroll-driven parallax concepts | **No** (the site itself shows it, the copy never says so) |
 | AI-assisted development | Claude Code in every build, MCP connections to live WordPress, AI image prompt pipelines, an AI chat assistant on the old site | **Dropped** (the old site said it; the new copy cut it) |
@@ -155,12 +156,19 @@ Rewrite the CRO-only jokes so Pim reflects the wider offer:
 8. Upwork link as a trust option.
 9. JSON-LD.
 
-## 6. Decisions needed from Shammi
+## 6. Decisions
 
-1. Which headline direction (section 3, Intro).
-2. Whether agency work can be referenced at all, even anonymised ("a US home builder", "a museum"), or left out entirely.
-3. Two to four Upwork review quotes to use.
-4. Real numbers for developer outcomes (one speed before/after, one migration, any rescue).
-5. Phone number: keep, swap for WhatsApp, or remove.
-6. Whether to show rates or "projects from $X".
-7. Whether to add a Lab section for concept and motion work.
+Made 2026-12-21:
+
+1. **Headline:** "Shopify and WordPress, built properly." with the build-first lead. "I build the store. Then I make it sell." moves to the Results or Services intro.
+2. **Agency work:** describe it anonymised ("a US home builder", "a museum", "a telecom provider"). No client names, logos, links or agency name. IFHI is Shammi's own project and can be shown as a case study.
+3. **Phone:** replace the public number with a WhatsApp link.
+4. **Rates:** no prices. "Send me your URL for an honest quote."
+5. **Lab:** later. Services mention interactive builds and point to this site.
+
+Still needed from Shammi:
+
+1. Two to four Upwork review quotes (first name and brand type).
+2. Real numbers for developer outcomes: one speed before/after, one migration, any rescue.
+3. Whether "200+ projects" and the MK TechSoft title are right.
+4. IFHI: whether the new build is live on ifhi.pt yet (the site did not respond on 2026-12-21), and any outcome worth stating.
