@@ -1,7 +1,7 @@
 ---
 import Face from './Face.astro'
 import Icon from './Icon.astro'
-import {skills} from '../data/services'
+import {platforms,skills} from '../data/services'
 const roles=[
   ['2018 to now','Freelance Web Developer','Self-employed · 200+ builds across Shopify, WordPress and Webflow','time','bg-blue'],
   ['2015 to 2018','Project Manager','Superior Web Experts · 70+ sites shipped on time','product','bg-mint'],
@@ -36,14 +36,27 @@ const roles=[
       <div class="note flex min-h-7 items-center gap-3 text-muted"><span class="grid w-9 shrink-0 place-items-center text-ink"><Icon name="start" size={22}/></span>started with WordPress in 2012</div>
     </div>
   </div>
-  <div class="surface flex flex-col gap-4 rounded-[28px] p-5">
-    <h3 class="small">Skills &amp; tech</h3>
-    {skills.map(([group,color,items])=>
-      <div class="flex flex-col gap-2">
-        <h4 class="caption text-muted">{group}</h4>
-        <div class="flex flex-wrap gap-1.5">{items.map(skill=><span class:list={['caption rounded-[10px] px-2.5 py-1',color]}>{skill}</span>)}</div>
-      </div>
-    )}
+  <div class="surface flex flex-col gap-3 rounded-[28px] p-3">
+    <div class="flex items-center justify-between gap-3 px-2 pt-2 pb-1"><h3 class="small">Skills &amp; tech</h3><span class="note rotate-3 text-muted">what’s in the bag</span></div>
+    <div class="grid gap-3 md:max-lg:grid-cols-2">
+      {platforms.map(([name,icon,color,tools],i)=>
+        <div class:list={['flex flex-col gap-3.5 rounded-[20px] p-4',color]}>
+          <div class="flex items-center gap-3">
+            <span class:list={['grid size-9 shrink-0 place-items-center rounded-full bg-white',i%2?'rotate-6':'-rotate-6']}><Icon name={icon} size={22}/></span>
+            <h4 class="sub">{name}</h4>
+          </div>
+          <ul class="flex flex-wrap gap-1.5">{tools.map(tool=><li class="caption rounded-[10px] bg-white/70 px-2.5 py-1">{tool}</li>)}</ul>
+        </div>
+      )}
+    </div>
+    <ul class="grid gap-x-8 px-2 py-1 md:max-lg:grid-cols-2">
+      {skills.map(([group,icon,color,items],index)=>
+        <li class="job flex items-start gap-3 border-ink/10 py-3 not-first:border-t-2 not-first:border-dashed md:max-lg:nth-2:border-t-0" style={{'--delay':index*60+'ms'}}>
+          <span class:list={['stop grid size-9 shrink-0 place-items-center rounded-xl',color,index%2?'rotate-4':'-rotate-4']}><Icon name={icon}/></span>
+          <div class="details flex min-w-0 flex-col gap-[3px]"><h4>{group}</h4><p class="caption text-pretty text-muted">{items.join(', ')}</p></div>
+        </li>
+      )}
+    </ul>
   </div>
 </div>
 <style>

@@ -66,3 +66,13 @@
 - Sculpted the full developer silhouette in `src/scene/pim.glsl`: wide rounded head, sleek dark-framed glasses with lens sheen, glossy eyes with specular highlights and a small smile, over-ear headphones around the neck, cozy matte charcoal-lavender hoodie with kangaroo pocket and `</>` emblem, backpack behind the shoulders, open laptop with `</>` lid emblem, and stubby rounded legs on a soft ground contact shadow.
 - Updated head projection (`HEAD_S = 1.02`), body turn, arm lift (`uArm`), and compact mobile vertical offset in `src/scene/scene.js` and `src/scene/renderer.js`.
 - Added glasses and smile to `src/components/Face.astro`, and regenerated `public/favicon.png`, `public/favicon-dark.png`, `public/apple.png`, and `public/social.jpg` from the updated shader and hero.
+
+## 2026-12-23 (Developer Pim refinement)
+
+- Kept every accessory and fixed how each is modelled, instead of simplifying the character. The laptop lid faces the visitor so its `</>` mark reads at small sizes. The pocket was removed because both hands now hold the laptop. The face, palette, grain, orbs, speech and scroll behaviour are unchanged.
+- Removed Pim’s glasses everywhere at Shammi’s request. He keeps the eyes, smile and other developer gear.
+- Turned Pim’s headphone cups towards his ears at Shammi’s request. They sit at the sides of the neck, no longer flat on the chest.
+- Replaced the hoodie with a round-neck T-shirt at Shammi’s request, so the neck and headphones read clearly.
+- Calmed the small face icon’s eyes at Shammi’s request: travel is 5% of the face width (was 13%), reached at 480 px from the pointer (was 130 px), with a 0.6 s ease.
+- Added a soft film grain to the project card covers at Shammi’s request, to match Pim’s scene. It is a CSS layer in `src/components/Project.astro`, so the images are untouched. Raise or lower its `opacity` to change the strength.
+- Redesigned the About Skills card at Shammi’s request. Shopify and WordPress lead as two coloured tiles holding their own tools, and the other skills are short icon rows below. All 32 skills were kept, only regrouped. “Building blocks” was split between the two platforms, PHP moved under WordPress and Liquid under Shopify. Data is in `platforms` and `skills` in `src/data/services.ts`.

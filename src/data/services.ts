@@ -99,12 +99,18 @@ export const results = [
 // Real Upwork review quotes go here: { quote, name, role }. The block stays hidden while empty.
 export const reviews: { quote: string; name: string; role: string }[] = []
 
+// The two main platforms lead the Skills card; everything else sits below as short lists.
+export const platforms = [
+  ['Shopify', 'product', 'bg-lemon', ['Shopify Plus', 'Liquid', 'Shopify CLI']],
+  ['WordPress', 'type', 'bg-rose', ['WooCommerce', 'Gutenberg blocks', 'ACF Pro', 'Elementor', 'Divi', 'PHP', 'WP-CLI']],
+] as const
+
 export const skills = [
-  ['Platforms', 'bg-blue', ['Shopify', 'Shopify Plus', 'WordPress', 'WooCommerce', 'Webflow', 'Squarespace', 'Wix']],
-  ['Code', 'bg-mint', ['Liquid', 'PHP', 'JavaScript', 'React', 'Next.js', 'Astro', 'Tailwind']],
-  ['Building blocks', 'bg-lemon', ['Gutenberg blocks', 'ACF Pro', 'Elementor', 'Divi', 'Shopify CLI', 'WP-CLI', 'Git']],
-  ['Motion, data and AI', 'bg-rose', ['GSAP', 'Three.js', 'WebGL', 'Supabase', 'Claude Code']],
-  ['CRO and analytics', 'bg-[#dccbf3]', ['GA4', 'GTM', 'Hotjar', 'Clarity', 'Intelligems', 'Shoplift']],
+  ['Front end', 'device', 'bg-blue', ['JavaScript', 'React', 'Next.js', 'Astro', 'Tailwind']],
+  ['Motion and 3D', 'start', 'bg-mint', ['GSAP', 'Three.js', 'WebGL']],
+  ['CRO and analytics', 'check', 'bg-[#dccbf3]', ['GA4', 'GTM', 'Hotjar', 'Clarity', 'Intelligems', 'Shoplift']],
+  ['Tools', 'matrix', 'bg-lemon', ['Git', 'Supabase', 'Claude Code']],
+  ['Also build on', 'work', 'bg-rose', ['Webflow', 'Squarespace', 'Wix']],
 ] as const
 
 export const faqs = [

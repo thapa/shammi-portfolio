@@ -148,4 +148,24 @@ Created branch `feat/pim-dev` off `redesign` (`69edbec`) to test the developer-s
 ### Not run / next steps
 
 - Safari, Firefox, and physical mobile devices were not tested.
-- `feat/pim-dev` is committed locally (alongside `feat/kibo`) and has not been pushed to `origin`. Review `feat/pim-dev` against `redesign` and `feat/kibo` to choose or refine the preferred mascot.
+- `feat/pim-dev` was pushed to `origin` on 2026-12-23; `feat/kibo` is local only. Review `feat/pim-dev` against `redesign` and `feat/kibo` to choose or refine the preferred mascot.
+
+## Developer Pim refinement on 2026-12-23 (branch `feat/pim-dev`)
+
+Shammi chose to fix the modelling faults and keep the same character and accessories.
+
+- `src/scene/pim.glsl`: Pim holds a silver laptop in both hands, with the `</>` lid facing the visitor. The pocket and the hand inside it are gone. The headphones are one band behind the collar with a cup on each side of the neck below the ears, cushions turned in and up towards them. Sleeves, cuffs, hood and hem have separate shapes, and the hoodie is slightly lighter. The backpack loop is gone and its straps mostly sit under the hood.
+- Same file: normals and occlusion now sample the scene in loops to shorten shader compilation.
+- `public/favicon.png`, `favicon-dark.png`, `apple.png` and `social.jpg` regenerated. `doc/verify.mjs` also checks for the laptop.
+
+Checks: build passed (13 pages) and `doc/verify.mjs` passed on the production preview. Reviewed six poses, then the hero, work, contact, `/work/ifhi` and 404 at 1440 px and the hero at 390 px. On one Intel Arc laptop at 1326 × 829, shader compile went from 5.7 s to 2.8 s and the median frame from 25.2 ms to 24.1 ms. The original Pim measured 6.0 s and 12.3 ms, so developer Pim still costs about twice as much per frame and the adaptive resolution may lower sharpness.
+
+Not run: Safari, Firefox and physical phones. Open: on the contact section at 1440 × 900 the social icons sit over Pim's forehead. The layout was not changed here.
+
+Later on 2026-12-23, at Shammi's request, Pim's glasses were removed from `src/scene/pim.glsl`, `src/components/Face.astro`, the icons and the social card. The eyes and smile stay. The build and `doc/verify.mjs` passed again, and the six poses and live pages were re-reviewed. The timings above were measured with the glasses on.
+
+Also on 2026-12-23, at Shammi's request, the hoodie became a round-neck T-shirt with a ribbed collar, short sleeves and bare forearms. Pim's neck now shows, the headphones sit close around it with the cushions turned towards his ears, and the backpack straps lie flat on the shirt. This replaces the hoodie, hood and cuffs described above. `doc/verify.mjs` now checks for the shirt, with the pixel minimum lowered from 10000 to 6000 because the arms are bare.
+
+Also on 2026-12-23: calmer eyes on the small face icon (`Layout.astro`, `Face.astro`) and a film grain on the project card covers (`Project.astro`), used on the home page, `/work` and the related projects on case studies. The build and `doc/verify.mjs` passed after both.
+
+Also on 2026-12-23: redesigned Skills & tech card in `src/components/Experience.astro`, with data in `src/data/services.ts`. Reviewed at 1440, 960 and 390 px; the build and `doc/verify.mjs` passed.
