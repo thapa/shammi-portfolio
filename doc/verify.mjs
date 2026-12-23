@@ -56,10 +56,12 @@ try {
     return pixels
   }
   const glow = (r, g, b) => r - g > 65 && r > 185
-  const hoodie = (r, g, b) => b < 165 && r < 145 && b - r > 10
+  const shirt = (r, g, b) => b < 165 && r < 145 && b - r > 10
+  const lid = (r, g, b) => b > 200 && r > 180 && r - g > 12 && b - g > 28
   const lavender = (r, g, b) => b - r > 23 && b > 184 && g > 135
   assert.ok(count(desktop, 830, 280, 1130, 530, glow) > 3500, 'Missing Pim’s face')
-  assert.ok(count(desktop, 900, 560, 1160, 800, hoodie) > 10000, 'Missing Pim’s hoodie')
+  assert.ok(count(desktop, 900, 560, 1160, 800, shirt) > 6000, 'Missing Pim’s T-shirt')
+  assert.ok(count(desktop, 760, 640, 1080, 800, lid) > 4000, 'Missing Pim’s laptop')
   assert.ok(count(desktop, 920, 770, 1130, 890, lavender) > 1500, 'Missing Pim’s legs')
   const faceX = image => {
     let sum = 0, count = 0

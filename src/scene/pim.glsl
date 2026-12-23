@@ -43,15 +43,15 @@ const float EDGE_ORB_CORE = 0.00;
 
 mat2 rot(float a) { float c = cos(a); float s = sin(a); return mat2(c, -s, s, c); }
 float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h * h * k * 0.25; }
+float smax(float a, float b, float k) { return -smin(-a, -b, k); }
 float sdEllipsoid(vec3 p, vec3 r) { float k0 = length(p / r); float k1 = length(p / (r * r)); return k0 * (k0 - 1.0) / max(k1, 0.0001); }
 float sdCapsule(vec3 p, vec3 a, vec3 b, float r) { vec3 pa = p - a; vec3 ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h) - r; }
 float sdTorus(vec3 p, vec2 t) { vec2 q = vec2(length(p.xz) - t.x, p.y); return length(q) - t.y; }
 float sdRoundBox(vec3 p, vec3 b, float r) { vec3 q = abs(p) - b; return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - r; }
-float sdRoundRect2D(vec2 p, vec2 b, float r) { vec2 d = abs(p) - b + r; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r; }
 float sdSeg2D(vec2 p, vec2 a, vec2 b) { vec2 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h); }
 float hash12(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
 
-// 2D "</>" code emblem distance for hoodie chest and laptop lid.
+// 2D "</>" code emblem distance for shirt chest and laptop lid.
 float sdCodeMark(vec2 p, float s) {
     p /= s;
     float d = 100.0;
@@ -87,114 +87,100 @@ float sdHeadSkin(vec3 q) {
     return d;
 }
 
-float sdGlasses(vec3 q) {
-    // Sleek rounded-rectangle frames curving cleanly ahead of the cheeks and brow
-    float curveZ = 0.352 - 0.38 * q.x * q.x;
-    vec2 fp = vec2(abs(q.x) - 0.124, q.y - 0.268);
-    fp.x -= 0.06 * fp.y;
-    float d2 = abs(sdRoundRect2D(fp, vec2(0.092, 0.068), 0.036)) - 0.0065;
-    float dz = abs(q.z - curveZ) - 0.0055;
-    float rim = length(max(vec2(d2, dz), 0.0)) + min(max(d2, dz), 0.0) - 0.0025;
-    float bridge = sdCapsule(q, vec3(-0.038, 0.286, 0.350), vec3(0.038, 0.286, 0.350), 0.008);
-    float armL = sdCapsule(q, vec3(-0.216, 0.286, 0.332), vec3(-0.354, 0.278, 0.01), 0.0075);
-    float armR = sdCapsule(q, vec3(0.216, 0.286, 0.332), vec3(0.354, 0.278, 0.01), 0.0075);
-    return min(min(rim, bridge), min(armL, armR));
+// Headphones resting around the neck: one band behind the collar, two cups at the sides of
+// the neck below the ears, cushions turned in and up towards them.
+vec3 toCup(vec3 p) {
+    vec3 c = vec3(abs(p.x), p.yz) - vec3(0.180, 0.082, 0.085);
+    c.xz = rot(-1.0) * c.xz;
+    c.yz = rot(0.36) * c.yz;
+    c.y *= 0.90;
+    return c;
 }
 
-// Detailed over-ear headphones: dark plush oval ear-pads, metallic silver housings, and neckband.
+float sdDisc(vec3 c, float r, float h, float e) {
+    vec2 d = vec2(length(c.xy) - r, abs(c.z) - h);
+    return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - e;
+}
+
 float sdHeadphonePad(vec3 p) {
-    vec3 cp = vec3(abs(p.x), p.y, p.z) - vec3(0.186, 0.056, 0.104);
-    cp.xz = rot(-0.52) * cp.xz;
-    cp.xy = rot(-0.22) * cp.xy;
-    vec3 pq = cp - vec3(-0.010, 0.0, 0.0);
-    pq.y *= 0.86;
-    float donut = length(vec2(length(pq.yz) - 0.044, pq.x)) - 0.021;
-    float inner = sdEllipsoid(cp - vec3(-0.012, 0.0, 0.0), vec3(0.012, 0.044, 0.040));
-    return min(donut, inner);
+    return sdDisc(toCup(p) + vec3(0.0, 0.0, 0.014), 0.049, 0.007, 0.015);
 }
 
 float sdHeadphoneMetal(vec3 p) {
-    vec3 hp = vec3(abs(p.x), p.y, p.z);
-    // Neckband curving behind the neck above the hoodie collar into the cup yokes
-    float band = sdCapsule(hp, vec3(0.0, 0.106, -0.165), vec3(0.135, 0.110, -0.125), 0.018);
-    band = smin(band, sdCapsule(hp, vec3(0.135, 0.110, -0.125), vec3(0.198, 0.102, -0.025), 0.017), 0.022);
-    band = smin(band, sdCapsule(hp, vec3(0.198, 0.102, -0.025), vec3(0.214, 0.078, 0.072), 0.015), 0.018);
-    band = smin(band, sdCapsule(hp, vec3(0.214, 0.078, 0.072), vec3(0.212, 0.058, 0.100), 0.013), 0.012);
-    vec3 cp = hp - vec3(0.186, 0.056, 0.104);
-    cp.xz = rot(-0.52) * cp.xz;
-    cp.xy = rot(-0.22) * cp.xy;
-    vec3 sq = cp - vec3(0.016, 0.0, 0.0);
-    sq.y *= 0.86;
-    float housing = length(vec2(max(length(sq.yz) - 0.044, 0.0), abs(sq.x) - 0.008)) - 0.011;
-    float cap = length(vec2(max(length(sq.yz) - 0.028, 0.0), abs(sq.x - 0.012) - 0.004)) - 0.006;
-    return min(band, min(housing, cap));
+    vec3 hp = vec3(abs(p.x), p.yz);
+    float band = sdCapsule(hp, vec3(0.0, 0.108, -0.172), vec3(0.098, 0.108, -0.142), 0.016);
+    band = smin(band, sdCapsule(hp, vec3(0.098, 0.108, -0.142), vec3(0.176, 0.104, -0.062), 0.016), 0.006);
+    band = smin(band, sdCapsule(hp, vec3(0.176, 0.104, -0.062), vec3(0.200, 0.092, 0.052), 0.015), 0.006);
+    vec3 c = toCup(p);
+    float housing = sdDisc(c - vec3(0.0, 0.0, 0.012), 0.048, 0.006, 0.010);
+    float cap = sdDisc(c - vec3(0.0, 0.0, 0.025), 0.027, 0.004, 0.006);
+    return min(smin(band, housing, 0.012), cap);
 }
 
 float sdHeadphones(vec3 p) {
     return min(sdHeadphonePad(p), sdHeadphoneMetal(p));
 }
 
-float sdHoodie(vec3 p) {
+// The laptop, hands and forearms share one gentle breathing and lifting motion.
+vec3 toCarry(vec3 p) { return p - vec3(0.0, uBody.z * 0.5 + uArm * 0.014, 0.0); }
+
+// Ribbed round collar sitting at the base of the neck
+float sdCollar(vec3 p) {
+    vec3 c = p - vec3(0.0, 0.022, 0.0);
+    c.yz = rot(-0.16) * c.yz;
+    c.y *= 0.8;
+    return sdTorus(c, vec2(0.122, 0.017));
+}
+
+float sdShirt(vec3 p) {
     float br = uBody.z;
-    // Cozy tapered hoodie torso, rolled collar, front kangaroo pocket, and sleeves
-    float body = sdEllipsoid(p - vec3(0.0, -0.09, -0.005), vec3(0.25, 0.16, 0.195 + br));
-    body = smin(body, sdEllipsoid(p - vec3(0.0, -0.22, 0.0), vec3(0.23, 0.175, 0.185 + br)), 0.08);
-    body = smin(body, sdRoundBox(p - vec3(0.0, -0.335, 0.0), vec3(0.155, 0.024, 0.125), 0.032), 0.035);
-    // Rolled hood rim around neck (tucked cleanly beneath the headphone band)
-    vec3 hc = p - vec3(0.0, 0.026, -0.042);
-    hc.yz = rot(-0.30) * hc.yz;
-    body = smin(body, sdTorus(hc, vec2(0.165, 0.042)), 0.042);
-    // Front kangaroo pocket
-    float pocket = sdRoundBox(p - vec3(0.0, -0.245, 0.155), vec3(0.108, 0.054, 0.036), 0.026);
-    body = smin(body, pocket, 0.022);
-    // Left arm tucked into pocket, right arm reaching out to cradle the laptop
-    float armL = sdCapsule(p, vec3(0.21, -0.05 + br, 0.0), vec3(0.265, -0.185 + br, 0.075), 0.066);
-    armL = smin(armL, sdCapsule(p, vec3(0.265, -0.185 + br, 0.075), vec3(0.135, -0.245 + br, 0.180), 0.056), 0.04);
-    float lift = uArm * 0.025;
-    float armR = sdCapsule(p, vec3(-0.21, -0.05 + br, 0.0), vec3(-0.285, -0.185 + br, 0.105), 0.066);
-    armR = smin(armR, sdCapsule(p, vec3(-0.285, -0.185 + br, 0.105), vec3(-0.235, -0.245 + br + lift, 0.255), 0.054), 0.04);
-    return smin(body, min(armL, armR), 0.055);
+    float body = sdEllipsoid(p - vec3(0.0, -0.100, -0.005), vec3(0.222, 0.148, 0.190 + br));
+    body = smin(body, sdEllipsoid(p - vec3(0.0, -0.21, 0.0), vec3(0.222, 0.165, 0.185 + br)), 0.08);
+    body = smin(body, sdRoundBox(p - vec3(0.0, -0.335, 0.0), vec3(0.150, 0.018, 0.115), 0.036), 0.018);
+    // Short sleeves, open at the elbow
+    vec3 a = toCarry(p);
+    a.x = abs(a.x);
+    float sleeve = sdCapsule(a, vec3(0.190, -0.060, -0.005), vec3(0.236, -0.142, 0.022), 0.070);
+    vec3 cut = normalize(vec3(0.046, -0.082, 0.027));
+    sleeve = smax(sleeve, dot(a - vec3(0.243, -0.155, 0.026), cut), 0.02);
+    body = smin(body, sleeve, 0.020);
+    return min(body, sdCollar(p));
 }
 
 float sdBackpack(vec3 p) {
     // Chunky backpack peeking behind the shoulders and back
     float pack = sdRoundBox(p - vec3(0.0, -0.15, -0.245), vec3(0.155, 0.165, 0.088), 0.060);
     pack = smin(pack, sdRoundBox(p - vec3(0.0, -0.22, -0.315), vec3(0.125, 0.078, 0.038), 0.028), 0.022);
-    vec3 lp = p - vec3(0.0, 0.025, -0.248);
-    lp.yz = rot(0.35) * lp.yz;
-    pack = min(pack, sdTorus(lp, vec2(0.045, 0.013)));
-    vec3 sp = vec3(abs(p.x), p.y, p.z);
-    float strap = sdCapsule(sp, vec3(0.135, 0.01, -0.155), vec3(0.175, 0.025, 0.035), 0.024);
-    strap = smin(strap, sdCapsule(sp, vec3(0.175, 0.025, 0.035), vec3(0.155, -0.16, 0.140), 0.022), 0.02);
-    return min(pack, strap);
+    return pack;
 }
 
-vec3 toLaptop(vec3 p) {
-    float lift = uArm * 0.025;
-    vec3 q = p - vec3(-0.205, -0.215 - uBody.z * 0.5 - lift, 0.340);
-    q.xz = rot(0.46) * q.xz;
-    q.yz = rot(0.16) * q.yz;
-    return q;
+// Open laptop held level in front of the belly: the screen faces Pim, the lid faces the visitor.
+vec3 toLid(vec3 p) {
+    vec3 l = toCarry(p) - vec3(0.0, -0.272, 0.372);
+    l.yz = rot(-0.24) * l.yz;
+    return l;
 }
 
 float sdLaptop(vec3 p) {
-    vec3 q = toLaptop(p);
-    float base = sdRoundBox(q - vec3(0.0, 0.0, 0.01), vec3(0.105, 0.008, 0.078), 0.006);
-    vec3 l = q - vec3(0.0, 0.004, -0.072);
-    l.yz = rot(-0.24) * l.yz;
-    float lid = sdRoundBox(l - vec3(0.0, 0.082, 0.0), vec3(0.105, 0.078, 0.007), 0.006);
-    return smin(base, lid, 0.008);
+    float base = sdRoundBox(toCarry(p) - vec3(0.0, -0.280, 0.292), vec3(0.138, 0.005, 0.076), 0.007);
+    float lid = sdRoundBox(toLid(p) - vec3(0.0, 0.078, 0.0), vec3(0.138, 0.076, 0.003), 0.007);
+    return min(base, lid);
 }
 
 float sdSkinBody(vec3 p) {
-    float br = uBody.z;
-    float d = sdCapsule(p, vec3(0.0, 0.02, 0.0), vec3(0.0, 0.17, 0.0), 0.125);
-    float handL = sdEllipsoid(p - vec3(0.112, -0.245 + br, 0.190), vec3(0.048, 0.046, 0.048));
-    float lift = uArm * 0.025;
-    float handR = sdEllipsoid(p - vec3(-0.225, -0.238 + br + lift, 0.285), vec3(0.052, 0.046, 0.052));
-    float legL = sdCapsule(p, vec3(-0.095, -0.315, 0.0), vec3(-0.118, -0.492, 0.015), 0.084);
-    float legR = sdCapsule(p, vec3(0.095, -0.315, 0.0), vec3(0.118, -0.492, 0.015), 0.084);
-    return min(min(d, min(handL, handR)), min(legL, legR));
+    float d = sdCapsule(p, vec3(0.0, 0.02, 0.0), vec3(0.0, 0.17, 0.0), 0.106);
+    vec3 a = toCarry(p);
+    a.x = abs(a.x);
+    // Mitten hands: palm under the base, thumb over its edge
+    float hand = sdEllipsoid(a - vec3(0.164, -0.282, 0.288), vec3(0.042, 0.040, 0.052));
+    hand = smin(hand, sdCapsule(a, vec3(0.160, -0.262, 0.296), vec3(0.134, -0.256, 0.316), 0.015), 0.016);
+    // Bare forearms from the sleeve to the laptop
+    float arm = sdCapsule(a, vec3(0.215, -0.105, 0.010), vec3(0.258, -0.200, 0.060), 0.046);
+    arm = smin(arm, sdCapsule(a, vec3(0.258, -0.200, 0.060), vec3(0.178, -0.274, 0.250), 0.040), 0.03);
+    hand = smin(hand, arm, 0.02);
+    vec3 l = vec3(abs(p.x), p.yz);
+    float leg = sdCapsule(l, vec3(0.095, -0.315, 0.0), vec3(0.118, -0.492, 0.015), 0.084);
+    return min(d, min(hand, leg));
 }
 
 float mapFig(vec3 p) {
@@ -208,19 +194,19 @@ float mapFig(vec3 p) {
         hd = hb;
     } else {
         vec3 q = toHead(b);
-        hd = min(sdHeadSkin(q), sdGlasses(q)) * HEAD_S;
+        hd = sdHeadSkin(q) * HEAD_S;
     }
 
-    float hp = length(b - vec3(0.0, 0.07, -0.02)) - 0.34;
+    float hp = length(b - vec3(0.0, 0.05, -0.01)) - 0.38;
     float hpd = hp > 0.20 ? hp : sdHeadphones(b);
 
     float bp = length(b - vec3(0.0, -0.15, -0.20)) - 0.38;
     float bpd = bp > 0.22 ? bp : sdBackpack(b);
 
-    float lb = length(b - vec3(-0.205, -0.17, 0.340)) - 0.24;
+    float lb = length(b - vec3(0.0, -0.20, 0.335)) - 0.24;
     float lpd = lb > 0.18 ? lb : sdLaptop(b);
 
-    return min(smin(sdSkinBody(b), hd, 0.06), min(sdHoodie(b), min(hpd, min(bpd, lpd))));
+    return min(smin(sdSkinBody(b), hd, 0.06), min(sdShirt(b), min(hpd, min(bpd, lpd))));
 }
 
 float mapPeb(vec3 p) {
@@ -243,9 +229,25 @@ float map(vec3 p) {
     return smin(f, mapPeb(p), 0.04);
 }
 
+// One map() call site per loop, with an early exit so it is not unrolled, keeps compile time down.
 vec3 calcNormal(vec3 p) {
-    const vec2 e = vec2(1.0, -1.0) * 0.003;
-    return normalize(e.xyy * map(p + e.xyy) + e.yyx * map(p + e.yyx) + e.yxy * map(p + e.yxy) + e.xxx * map(p + e.xxx));
+    vec3 n = vec3(0.0);
+    for (int i = 0; i < 4; i++) {
+        if (uTime < -1.0) break;
+        vec3 e = i == 0 ? vec3(1.0, -1.0, -1.0) : i == 1 ? vec3(-1.0, -1.0, 1.0) : i == 2 ? vec3(-1.0, 1.0, -1.0) : vec3(1.0);
+        n += e * map(p + e * 0.003);
+    }
+    return normalize(n);
+}
+
+float calcOcclusion(vec3 p, vec3 n) {
+    float occ = 0.0;
+    for (int i = 0; i < 2; i++) {
+        if (uTime < -1.0) break;
+        float h = i == 0 ? 0.07 : 0.2;
+        occ += 0.5 * clamp(map(p + n * h) / h, 0.0, 1.0);
+    }
+    return occ;
 }
 
 vec3 pebbleColor(vec3 p) {
@@ -323,20 +325,18 @@ void main() {
         float ndv = clamp(dot(n, -rd), 0.0, 1.0);
         float fres = pow(1.0 - ndv, 2.2);
         float wrap = dot(n, LIGHT) * 0.5 + 0.5;
-        float df = uFace.z > 0.5 ? mapFig(p) : 1000.0;
-        float dp = mapPeb(p);
-        float m = smoothstep(-0.025, 0.025, df - dp);
-
         vec3 b = toBody(p);
         vec3 h = toHead(b);
 
         float dSkin = min(sdHeadSkin(h) * HEAD_S, sdSkinBody(b));
-        float dGlass = sdGlasses(h) * HEAD_S;
         float dPhones = sdHeadphones(b);
-        float dHoodie = sdHoodie(b);
+        float dShirt = sdShirt(b);
         float dPack = sdBackpack(b);
         float dLap = sdLaptop(b);
-        float dGear = min(min(dHoodie, dPack), min(dPhones, dLap));
+        float dGear = min(min(dShirt, dPack), min(dPhones, dLap));
+
+        float df = uFace.z > 0.5 ? min(dSkin, dGear) : 1000.0;
+        float m = smoothstep(-0.025, 0.025, df - mapPeb(p));
 
         // Base Pim skin gradient + subsurface coral-pink glow
         vec3 alb = mix(uBodyLo, uBodyHi, smoothstep(-0.55, 0.52, b.y));
@@ -358,44 +358,39 @@ void main() {
         vec3 skinCol = alb * shade;
         skinCol = mix(skinCol, alb, clamp(core * 0.6 * gi, 0.0, 1.0));
 
-        // Soft matte charcoal-lavender developer gear (hoodie, backpack, laptop) + distinct headphones
+        // Soft matte charcoal-lavender developer gear (shirt, backpack, laptop) + distinct headphones
         float isGear = 1.0 - smoothstep(-0.008, 0.008, dGear - dSkin);
-        float isGlass = 1.0 - smoothstep(-0.004, 0.004, dGlass - min(dSkin, dGear));
-        vec3 gearBase = mix(vec3(0.28, 0.27, 0.37), vec3(0.41, 0.39, 0.52), smoothstep(-0.36, 0.12, b.y));
-        float isLap = 1.0 - smoothstep(-0.005, 0.005, dLap - min(dHoodie, dPack));
-        gearBase = mix(gearBase, vec3(0.46, 0.44, 0.58), isLap * 0.55);
+        vec3 gearBase = mix(vec3(0.37, 0.35, 0.49), vec3(0.50, 0.47, 0.64), smoothstep(-0.36, 0.12, b.y));
+        gearBase = mix(gearBase, vec3(0.60, 0.57, 0.76), 1.0 - smoothstep(-0.002, 0.003, sdCollar(b)));
+        // Backpack straps lie flat on the shirt, over the shoulders and down the chest
+        float strapX = abs(abs(b.x) - 0.126 - 0.22 * max(-0.08 - b.y, 0.0));
+        float strap = (1.0 - smoothstep(0.016, 0.020, strapX)) * (1.0 - smoothstep(0.0, 0.004, dShirt - dSkin));
+        strap *= smoothstep(-0.27, -0.25, b.y) * smoothstep(0.0, 0.004, sdCollar(b));
+        gearBase = mix(gearBase, vec3(0.27, 0.25, 0.37), strap);
+        float isPack = 1.0 - smoothstep(-0.003, 0.003, dPack - dShirt);
+        gearBase = mix(gearBase, vec3(0.30, 0.28, 0.41), isPack);
+        float isLap = 1.0 - smoothstep(-0.003, 0.003, dLap - min(dShirt, dPack));
+        gearBase = mix(gearBase, vec3(0.90, 0.86, 0.89), isLap);
         float dPad = sdHeadphonePad(b);
         float dMetal = sdHeadphoneMetal(b);
-        float isPad = 1.0 - smoothstep(-0.003, 0.003, dPad - min(min(dHoodie, dPack), dMetal));
-        float isMetal = 1.0 - smoothstep(-0.003, 0.003, dMetal - min(min(dHoodie, dPack), dPad));
+        float isPad = 1.0 - smoothstep(-0.003, 0.003, dPad - min(min(dShirt, dPack), min(dMetal, dLap)));
+        float isMetal = 1.0 - smoothstep(-0.003, 0.003, dMetal - min(min(dShirt, dPack), min(dPad, dLap)));
         gearBase = mix(gearBase, vec3(0.17, 0.16, 0.23), isPad);
-        gearBase = mix(gearBase, vec3(0.62, 0.62, 0.76), isMetal);
-        vec3 bounceTint = mix(vec3(0.86, 0.87, 0.99), mix(uGlowHalo, uGlowCore, 0.35), smoothstep(0.12, -0.04, b.y) * 0.35);
+        gearBase = mix(gearBase, vec3(0.72, 0.69, 0.78), isMetal);
+        vec3 bounceTint = mix(vec3(0.86, 0.87, 0.99), mix(uGlowHalo, uGlowCore, 0.35), smoothstep(0.12, -0.04, b.y) * 0.35 * (1.0 - 0.8 * max(isLap, isMetal)));
         vec3 gearCol = gearBase * mix(vec3(0.74, 0.76, 0.90), vec3(1.12, 1.08, 1.15), key * 0.7 + skyl * 0.3) * bounceTint;
         gearCol += isMetal * vec3(0.22, 0.23, 0.28) * (pow(max(dot(n, LIGHT), 0.0), 6.0) + fres * 0.65);
 
-        // Crisp glowing "</>" badge centered on upper hoodie chest and on laptop lid
-        float chestMark = 1.0 - smoothstep(0.0, 0.0045, sdCodeMark(b.xy - vec2(0.0, -0.088), 0.045));
-        chestMark *= step(0.11, b.z) * (1.0 - smoothstep(-0.005, 0.005, dHoodie - dSkin)) * isGear;
-        vec3 lq = toLaptop(b);
-        lq.z += 0.072;
-        lq.yz = rot(-0.24) * lq.yz;
-        float lapMark = 1.0 - smoothstep(0.0, 0.0045, sdCodeMark(lq.xy - vec2(0.0, 0.082), 0.042));
-        lapMark *= step(0.0, lq.z) * (1.0 - smoothstep(-0.005, 0.005, dLap - dHoodie)) * isGear;
-        vec3 codeGlow = vec3(0.84, 0.90, 1.0);
-        gearCol = mix(gearCol, codeGlow, clamp(chestMark * 0.88 + lapMark * 0.95, 0.0, 1.0));
-
-        vec3 glassCol = uInk * mix(vec3(0.88), vec3(1.25), key * 0.5 + fres * 0.5);
+        // "</>" marks: a small one on the chest and a larger one centered on the laptop lid
+        float chestMark = 1.0 - smoothstep(0.0, 0.0045, sdCodeMark(b.xy - vec2(0.0, -0.070), 0.042));
+        chestMark *= step(0.11, b.z) * isGear * (1.0 - isLap);
+        vec3 lq = toLid(b);
+        float lapMark = 1.0 - smoothstep(0.0, 0.0045, sdCodeMark(lq.xy - vec2(0.0, 0.080), 0.062));
+        lapMark *= step(0.0, lq.z) * isLap;
+        gearCol = mix(gearCol, vec3(0.84, 0.90, 1.0), chestMark * 0.88);
+        gearCol = mix(gearCol, mix(uInk, uBodyLo, 0.25), lapMark * 0.9);
 
         vec3 fc = mix(skinCol, gearCol, isGear);
-        fc = mix(fc, glassCol, isGlass);
-
-        // Subtle glass lens sheen over eyes inside the frames
-        vec2 fp = vec2(abs(h.x) - 0.124, h.y - 0.268);
-        fp.x -= 0.06 * fp.y;
-        float inLens = 1.0 - smoothstep(-0.004, 0.004, sdRoundRect2D(fp, vec2(0.085, 0.062), 0.032));
-        float lensSheen = inLens * step(0.12, h.z) * (1.0 - isGlass) * (1.0 - isGear) * (1.0 - m);
-        fc = mix(fc, vec3(1.0, 0.98, 1.0), lensSheen * (0.07 + 0.09 * smoothstep(-0.04, 0.06, fp.x + fp.y)));
 
         vec3 pc = pebbleColor(p);
         vec3 shell = mix(uBodyHi, pc, mix(EDGE_ORB_SHELL, 0.25, soft));
@@ -406,14 +401,13 @@ void main() {
 
         vec3 sc = mix(fc, pcol, m);
 
-        float occ = clamp(map(p + n * 0.07) / 0.07, 0.0, 1.0);
-        occ = mix(occ, clamp(map(p + n * 0.2) / 0.2, 0.0, 1.0), 0.5);
+        float occ = calcOcclusion(p, n);
         sc *= mix(vec3(0.87, 0.86, 0.95), vec3(1.0), smoothstep(0.1, 0.9, occ));
 
         float turn = 1.0 - smoothstep(0.0, EDGE_TURN, ndv);
         vec3 deep = mix(vec3(0.9), uBodyLo, 0.5);
         sc *= mix(vec3(1.0), deep, clamp(turn * EDGE_DEEP * (1.0 - soft) * (1.0 - key * EDGE_LIT) * mix(1.0, EDGE_ORB, m) * (1.0 - isGear * 0.45), 0.0, 1.0));
-        sc = mix(sc, milk, fres * mix(EDGE_MILK, 0.6, soft) * (1.0 - isGlass * 0.6));
+        sc = mix(sc, milk, fres * mix(EDGE_MILK, 0.6, soft));
 
         if (uFace.x > 0.01) {
             vec2 e = vec2(abs(h.x - uEye.x) - 0.118, h.y - 0.265 - uEye.y);
@@ -421,7 +415,7 @@ void main() {
             float em = 1.0 - smoothstep(0.72, 1.0, length(e / er));
             float cut = 1.0 - smoothstep(0.8, 1.0, length((e + vec2(0.0, 0.024)) / (er * vec2(1.2, 0.9))));
             em *= 1.0 - cut * uEye.z;
-            float faceFront = step(0.14, h.z) * uFace.x * (1.0 - m) * (1.0 - isGlass) * (1.0 - isGear);
+            float faceFront = step(0.14, h.z) * uFace.x * (1.0 - m) * (1.0 - isGear);
             em *= faceFront;
             sc = mix(sc, uInk, em);
 
